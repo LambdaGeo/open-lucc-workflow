@@ -155,13 +155,16 @@ DOCKER_OUT  = $(CURDIR)/container-output
 DOCKER_RUN  = docker run --rm --platform $(PLATFORM) --user $$(id -u):$$(id -g) \
 	$(foreach d,data build runs results,-v "$(DOCKER_OUT)/$(d):/work/$(d)") -v "$(DOCKER_OUT)/cache:/cache"
 
-.PHONY: docker-build docker-versions docker-small docker-reproduce-10k docker-full
+.PHONY: docker-build docker-versions docker-fetch docker-small docker-reproduce-10k docker-full
 docker-build:
 	docker build --platform $(PLATFORM) -t $(IMAGE) .
 docker-versions:
 	@mkdir -p $(foreach d,data build runs results cache,"$(DOCKER_OUT)/$(d)")
 	$(DOCKER_RUN) --entrypoint python3 $(IMAGE) container/library_versions.py > "$(DOCKER_OUT)/results/library_versions.json"
 	@cat "$(DOCKER_OUT)/results/library_versions.json"
+# only the downloads, checked by SHA-256; the files already in container-output/cache are kept
+docker-fetch: docker-versions
+	$(DOCKER_RUN) --entrypoint disscube $(IMAGE) fetch pipeline/grid/sources.toml
 docker-small docker-reproduce-10k docker-full: docker-%: docker-versions
 	$(DOCKER_RUN) $(IMAGE) $*
 

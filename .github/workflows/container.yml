@@ -39,12 +39,47 @@ jobs:
             container-output/results/
             container-output/data/br_10km.tif
 
-  full:
+  # The servers of the providers are sometimes slow or refuse a request. The downloads are repeated here, and the files
+  # already downloaded are kept for the next attempt. Every file is checked by SHA-256.
+  data:
     if: inputs.run == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-
+      - run: make docker-build PLATFORM=linux/amd64
+      - name: Downloads
+        timeout-minutes: 90
+        run: |
+          for i in $(seq 1 20); do
+            if make docker-fetch PLATFORM=linux/amd64; then exit 0; fi
+            echo "attempt $i failed, next one in 2 minutes"
+            sleep 120
+          done
+          exit 1
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  full:
+    needs: data
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-
+          fail-on-cache-miss: true
       - run: make docker-build PLATFORM=linux/amd64
       - name: Complete run
         timeout-minutes: 340
@@ -53,7 +88,7 @@ jobs:
           lscpu | tee full.machine.txt
           make docker-full PLATFORM=linux/amd64 2>&1 | tee full.txt
       - name: Comparison with the reported run
-        if: always()
+        if: always() && hashFiles('container-output/runs/*/metrics.json') != ''
         run: |
           set -o pipefail
           for g in br_5km br_10km; do
