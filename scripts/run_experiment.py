@@ -56,6 +56,7 @@ def main() -> None:
     ap.add_argument("--input", required=True, type=pathlib.Path)
     ap.add_argument("--label", required=True)
     ap.add_argument("--runs-dir", type=pathlib.Path, default=ROOT / "runs")
+    ap.add_argument("--model", type=pathlib.Path, default=MODEL_TOML, help="parameters of the model (default: model/verification_model.toml)")
     ap.add_argument("--steps", type=int, default=None,
                     help="run only this many years (2 = one allocation after the initial state); default: n_steps of the scenario. "
                          "For trying the model on a new input raster; reported runs use the scenario's n_steps.")
@@ -77,7 +78,7 @@ def main() -> None:
     # PROVISIONAL: _run_with_progress.py only adds a progress line per year; to be replaced by a log in disslucc before submission
     cmd = [
         sys.executable, str(pathlib.Path(__file__).resolve().parent / "_run_with_progress.py"), "run",
-        "--toml", str(MODEL_TOML),
+        "--toml", str(a.model),
         "--input", str(a.input),
         "--param", f"demand_csv={out_dir / 'demand.csv'}",
         "--param", f"cell_area={area_km2}",

@@ -8,6 +8,7 @@
 #   make grid-5k        build only the 5.28 km grid (~307 k cells; ~3 min, peak ~1 GB RAM)
 #   make run-10k        grid + model on the 10.56 km grid only (~30 min); writes runs/br_10km
 #   make run-5k         grid + model on the 5.28 km grid only (~2.5 h); writes runs/br_5km
+#   make mapbiomas-10k  variant with MapBiomas as the land-use source (variants/mapbiomas/PROTOCOL.md)
 #   make full           Brazil, from open data (needs network; the model run at 5.28 km is the heavy step, memory not yet measured)
 #   make reproduce-10k  the reviewer's path: grid + model at 10.56 km (~40 min), then compare with the reported run
 #   make check-reported audit the reported runs against acceptance.toml from their recorded metrics (seconds, no model run)
@@ -29,7 +30,7 @@ SYN_BLOCK ?= 2
 .PHONY: env small grids grid-10k grid-5k run-10k run-5k reproduce-10k check-reported full verify report numbers test lint lock clean help
 
 help:
-	@sed -n '2,23p' Makefile
+	@sed -n '2,24p' Makefile
 
 PYTHON ?= python3
 
@@ -145,6 +146,41 @@ lint:
 # pins every transitive dependency with hashes, on the machine that produced the results
 lock:
 	$(PY) -m pip freeze --exclude-editable > requirements.lock
+
+# ── variant: another land-use source (variants/mapbiomas/PROTOCOL.md) ─────────
+# Only the land-use block of the pipeline changes. The run is repeated to check that it gives the same file.
+.PHONY: mapbiomas-grid mapbiomas-10k
+MB = variants/mapbiomas
+
+build/pipelines/mapbiomas_10km.toml: pipeline/grid/derivations.template.toml $(MB)/land_use.toml
+	$(PY) scripts/render_pipeline.py --name br_10km --land-use $(MB)/land_use.toml --out $@
+
+data/cube_mapbiomas_10km/.cataloged: pipeline/grid/sources.toml
+	$(DISSCUBE) fetch pipeline/grid/sources.toml
+	$(DISSCUBE) run pipeline/grid/sources.toml --workspace data/cube_mapbiomas_10km
+	touch $@
+
+.PRECIOUS: data/raw_mapbiomas_10km.tif data/named_mapbiomas_10km.tif
+data/raw_mapbiomas_10km.tif: build/pipelines/mapbiomas_10km.toml data/cube_mapbiomas_10km/.cataloged
+	$(DISSCUBE) run build/pipelines/mapbiomas_10km.toml --workspace data/cube_mapbiomas_10km
+	$(DISSCUBE) export build/pipelines/mapbiomas_10km.toml --workspace data/cube_mapbiomas_10km --output $@
+
+data/named_mapbiomas_10km.tif: data/raw_mapbiomas_10km.tif
+	$(PY) $(MB)/prepare.py $< $@
+
+data/mapbiomas_10km.tif: data/named_mapbiomas_10km.tif
+	$(PY) scripts/complete_input.py $< $@
+	$(PY) scripts/check_input.py $@
+
+mapbiomas-grid: data/mapbiomas_10km.tif
+
+mapbiomas-10k: data/mapbiomas_10km.tif
+	mkdir -p results/mapbiomas
+	$(PY) scripts/make_parameters.py --input $< --out results/mapbiomas/model.toml --derivation results/mapbiomas/parameters_derivation.json
+	$(PY) scripts/run_experiment.py --input $< --label mapbiomas_10km --model results/mapbiomas/model.toml
+	$(PY) scripts/run_experiment.py --input $< --label mapbiomas_10km_repeat --model results/mapbiomas/model.toml
+	$(PY) scripts/verify_record.py runs/mapbiomas_10km
+	$(PY) scripts/check_run.py --require-frozen --run runs/mapbiomas_10km --repeat runs/mapbiomas_10km_repeat
 
 # ── the same targets inside the container (Dockerfile) ───────────────────────
 # Outputs and downloads stay in container-output/, apart from those of a run without the container.

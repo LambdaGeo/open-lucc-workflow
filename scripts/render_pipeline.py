@@ -33,6 +33,18 @@ def bbox_for(res: float) -> tuple[float, float, float, float]:
     return (x0, y0, x0 + nx * res, y0 + ny * res)
 
 
+def replace_land_use(text: str, block: str) -> str:
+    """Put `block` (sources and derivations) in place of the land-use derivations of the template."""
+    parts = re.split(r"(?m)^(?=\[\[derive\]\])", text)
+    at = [i for i, p in enumerate(parts) if re.search(r'(?m)^role = "land_use"', p)]
+    if len(at) != 7:
+        raise SystemExit(f"expected 7 land-use derivations in the template, found {len(at)}")
+    # the last block also holds the comments that follow it: keep them
+    tail = re.split(r'(?m)^role = "land_use"\n', parts[at[-1]], maxsplit=1)[1]
+    kept = [p for i, p in enumerate(parts) if i not in at]
+    return "".join([*kept[:at[0]], block.rstrip("\n") + "\n", tail, *kept[at[0]:]])
+
+
 def render(name: str) -> str:
     if name not in GRIDS:
         raise SystemExit(f"unknown grid {name!r}; known: {sorted(GRIDS)}")
@@ -51,9 +63,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--name", required=True)
     ap.add_argument("--out", required=True, type=pathlib.Path)
+    ap.add_argument("--land-use", type=pathlib.Path, help="TOML block that replaces the land-use derivations (see variants/)")
     a = ap.parse_args()
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(render(a.name), encoding="utf-8")
+    text = render(a.name)
+    if a.land_use:
+        text = replace_land_use(text, a.land_use.read_text(encoding="utf-8"))
+    a.out.write_text(text, encoding="utf-8")
     print(f"{a.out}: grid {a.name} ({GRIDS[a.name]:.0f} m)")
 
 

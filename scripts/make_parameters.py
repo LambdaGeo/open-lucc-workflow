@@ -59,6 +59,7 @@ def main() -> None:
     ap.add_argument("--input", required=True, type=pathlib.Path)
     ap.add_argument("--weights", type=pathlib.Path, default=WEIGHTS)
     ap.add_argument("--out", type=pathlib.Path, default=MODEL_TOML)
+    ap.add_argument("--derivation", type=pathlib.Path, default=DERIVATION)
     a = ap.parse_args()
 
     w = load_toml(a.weights)
@@ -99,8 +100,8 @@ def main() -> None:
     lines.append('[[model.allocation_data]]\nlu = "others"\nstatic = 1\nmin_value = 0.0\nmax_value = 1.0\nmin_change = 0.0\n'
                  'max_change = 1.0\nchange_limiar_value = 1.0\nmax_change_above_limiar = 0.0\n')
     a.out.write_text("\n".join(lines), encoding="utf-8")
-    write_json(DERIVATION, deriv)
-    print(f"wrote {a.out} and {DERIVATION}")
+    write_json(a.derivation, deriv)
+    print(f"wrote {a.out} and {a.derivation}")
     for lu, c in deriv["classes"].items():
         print(f"  {lu:24s} mean share {c['mean_share']:.4f}  const {c['const']:+.5f}")
 
