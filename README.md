@@ -113,6 +113,13 @@ where Docker emulates that processor and the run is slower. `PLATFORM=linux/arm6
 the checksums of the files may then differ from the reported ones (see Platforms). A container fixes the software and
 not the processor.
 
+### When a provider does not answer
+The software is fixed, but the data come from the servers of the providers. If one of them is down or refuses the
+request, the run stops at the download with the error, before any processing, and the files already downloaded are kept.
+Run the same command again later, or put your own copy of the file in the download folder: `~/.cache/disscube/raw/`, or
+`container-output/cache/disscube/raw/` for the container, in the subfolder and with the name given by `path` in
+`pipeline/grid/sources.toml` (for example `ibge/BR_Pais_2025.zip`). The SHA-256 of the copy is checked before it is used.
+
 ## Using the packages without `make`
 `make` only chains commands. DisSCube and DisSLUCC are used through declared (TOML) files and their own commands; the
 repository adds the steps that are specific to this experiment and its checks. A similar chain for another study needs the
