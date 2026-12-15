@@ -9,3 +9,4 @@ results/
 .ruff_cache/
 logs/
 *.log
+container-output/

@@ -75,9 +75,9 @@ Five stages, each leaving a named artifact that a check reads:
 
 ## Use
 `make` is a convenience: each target is a list of commands (see "Using the packages without `make`" below).
-On a fresh Ubuntu or Debian (also inside WSL2) install the tools first: `sudo apt update && sudo apt install -y make git python3 python3-pip python3-venv`. Python 3.11 or newer is required (Ubuntu 24.04 has 3.12; Ubuntu 22.04 and 20.04 have 3.10 and 3.8, and `make env` stops with a message in that case).
+On a fresh Ubuntu or Debian (also inside WSL2) install the tools first: `sudo apt update && sudo apt install -y make git python3 python3-pip python3-venv`. Python 3.12 or newer is required (Ubuntu 24.04 has 3.12; Ubuntu 22.04 and 20.04 have 3.10 and 3.8, and `make env` stops with a message in that case).
 ```
-make env            # .venv with pinned packages
+make env            # .venv with the library versions of the reported run
 make small          # offline, synthetic input raster (~15 s); what CI runs
 make grids          # only the two grids (10.56 and 5.28 km) from open data; no model run
 make grid-10k       # or one at a time: data/br_10km.tif (~1 min)
@@ -91,6 +91,27 @@ make test lint
 ```
 `make full` refuses to report unless `acceptance.toml` is frozen. Open decisions and pinned
 versions/DOIs: `docs/VERSIONS.md`.
+
+`make env` installs every library in the version of the reported run (`requirements.lock`). Up to v1.1.0 it fixed only
+disscube, disslucc and dissmodel, and the other libraries came in their current versions; to have the same versions with
+that release, run `.venv/bin/pip install -r requirements.lock` after `make env`. `make env-latest` keeps the earlier
+behaviour, for a fork that wants to update the libraries.
+
+## Container
+The `Dockerfile` fixes the whole software environment of the Python chain: the base images by digest, and the 66
+packages of `requirements.lock` by version and SHA-256 (`container/requirements.txt`). GDAL, GEOS, PROJ and libtiff
+come inside those packages, so they are fixed too. Only Docker and `make` are needed on the computer:
+```
+make docker-build          # build the image
+make docker-small          # the synthetic case
+make docker-reproduce-10k  # the 10.56 km run, compared with the reported run
+make docker-full           # both grids and the acceptance criteria
+```
+Downloads and outputs go to `container-output/`, and the versions of the compiled libraries to
+`container-output/results/library_versions.json`. The image is built for `linux/amd64`, also on an ARM computer,
+where Docker emulates that processor and the run is slower. `PLATFORM=linux/arm64` builds it without emulation, and
+the checksums of the files may then differ from the reported ones (see Platforms). A container fixes the software and
+not the processor.
 
 ## Using the packages without `make`
 `make` only chains commands. DisSCube and DisSLUCC are used through declared (TOML) files and their own commands; the
@@ -179,7 +200,7 @@ the released record stays as it was archived. To repeat levels 0 to 2 on your ow
 logs, the machine description and the package versions in one file that you can send to us, run
 `scripts/external_check.sh` in an empty folder (Linux, WSL2 or macOS).
 
-**On a Mac:** the commands are the same (Python 3.11 or newer, for example `brew install python@3.12` and
+**On a Mac:** the commands are the same (Python 3.12 or newer, for example `brew install python@3.12` and
 `make env PYTHON=python3.12`; `make` and `git` come with the Xcode command-line tools). Levels 0 and 1 pass, and
 level 2 is expected to end with `DIFFERS`. Read it as different bytes in the files, not as a failed run: compare
 `runs/br_10km/metrics.json` with `reported/v1.1.0/metrics_br_10km.json` (iterations, largest error per year and

@@ -1,6 +1,7 @@
 # Reproduce the demonstration of the note, stage by stage.
 #
-#   make env            create .venv and install the pinned packages
+#   make env            create .venv with every library in the version of the reported run (requirements.lock)
+#   make env-latest     the same, with the current versions of the secondary libraries
 #   make small          offline smoke test on a synthetic input raster (minutes; what CI runs)
 #   make grids          build both cell-space grids from open data (no model run)
 #   make grid-10k       build only the 10.56 km grid (~77 k cells; ~1 min)
@@ -14,10 +15,12 @@
 #   make report         write results/table4.md from runs/*/metrics.json
 #   make numbers        write results/manuscript_numbers_<label>.md (Table S2, forest loss, hashes) for each run
 #   make test           unit tests of the scripts
+#   make docker-build   build the container image (software fixed by digest and SHA-256; see Dockerfile)
+#   make docker-small   `make small` inside the container; also docker-reproduce-10k and docker-full
 #
 # Variables: PY (python), SYN_SIZE (fine synthetic grid, default 60 x 60 cells of 5.28 km),
 #            SYN_BLOCK (coarse grid = SYN_BLOCK x SYN_BLOCK fine cells, default 2),
-#            PYTHON (interpreter that `make env` uses to create .venv; default python3, 3.11 or newer).
+#            PYTHON (interpreter that `make env` uses to create .venv; default python3, 3.12 or newer).
 PY        ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
 DISSCUBE  ?= $(if $(wildcard .venv/bin/disscube),.venv/bin/disscube,disscube)
 SYN_SIZE  ?= 60
@@ -26,14 +29,25 @@ SYN_BLOCK ?= 2
 .PHONY: env small grids grid-10k grid-5k run-10k run-5k reproduce-10k check-reported full verify report numbers test lint lock clean help
 
 help:
-	@sed -n '2,20p' Makefile
+	@sed -n '2,23p' Makefile
 
 PYTHON ?= python3
 
-# disscube and disslucc need Python 3.11 or newer (Ubuntu 24.04 has 3.12; Ubuntu 22.04 and 20.04 do not).
+# `make env` installs every library in the version of the reported run (requirements.lock), which needs Python 3.12 or newer.
+# `make env-latest` fixes only disscube, disslucc and dissmodel and takes the current versions of the other libraries
+# (Python 3.11 or newer): for a fork that wants to update them, not for repeating the note.
+define check_python
+	@$(PYTHON) -c 'import sys; v=sys.version_info; sys.exit(0 if v >= (3, $(1)) else "Python 3.$(1) or newer is needed, found " + sys.version.split()[0] + ". On Ubuntu use 24.04 (Python 3.12), or install python3.12 and run: make $@ PYTHON=python3.12")'
+endef
+
+.PHONY: env-latest
 env:
-	@$(PYTHON) -c 'import sys; v=sys.version_info; sys.exit(0 if v >= (3, 11) else "Python 3.11 or newer is needed, found " + sys.version.split()[0] + ". On Ubuntu use 24.04 (Python 3.12), or install python3.12 and run: make env PYTHON=python3.12")'
-	$(PYTHON) -m venv .venv && .venv/bin/pip install -U pip && .venv/bin/pip install -r requirements-dev.txt
+	$(call check_python,12)
+	$(PYTHON) -m venv --clear .venv && .venv/bin/pip install --no-deps -r requirements.lock && .venv/bin/pip check
+
+env-latest:
+	$(call check_python,11)
+	$(PYTHON) -m venv --clear .venv && .venv/bin/pip install -r requirements-dev.txt
 
 # ── small: synthetic, no downloads ───────────────────────────────────────────
 small: data/synthetic_fine.tif data/synthetic_coarse.tif
@@ -131,6 +145,25 @@ lint:
 # pins every transitive dependency with hashes, on the machine that produced the results
 lock:
 	$(PY) -m pip freeze --exclude-editable > requirements.lock
+
+# ── the same targets inside the container (Dockerfile) ───────────────────────
+# Outputs and downloads stay in container-output/, apart from those of a run without the container.
+# PLATFORM is linux/amd64 on every computer, so that the hashes can be compared with the reported run.
+IMAGE      ?= open-lucc-workflow:1.2.0
+PLATFORM   ?= linux/amd64
+DOCKER_OUT  = $(CURDIR)/container-output
+DOCKER_RUN  = docker run --rm --platform $(PLATFORM) --user $$(id -u):$$(id -g) \
+	$(foreach d,data build runs results,-v "$(DOCKER_OUT)/$(d):/work/$(d)") -v "$(DOCKER_OUT)/cache:/cache"
+
+.PHONY: docker-build docker-versions docker-small docker-reproduce-10k docker-full
+docker-build:
+	docker build --platform $(PLATFORM) -t $(IMAGE) .
+docker-versions:
+	@mkdir -p $(foreach d,data build runs results cache,"$(DOCKER_OUT)/$(d)")
+	$(DOCKER_RUN) --entrypoint python3 $(IMAGE) container/library_versions.py > "$(DOCKER_OUT)/results/library_versions.json"
+	@cat "$(DOCKER_OUT)/results/library_versions.json"
+docker-small docker-reproduce-10k docker-full: docker-%: docker-versions
+	$(DOCKER_RUN) $(IMAGE) $*
 
 clean:
 	rm -rf runs/* build results data/synthetic_*.tif
