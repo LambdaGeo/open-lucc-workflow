@@ -22,6 +22,7 @@ import numpy as np
 import rasterio
 from matplotlib.colors import BoundaryNorm, ListedColormap
 from matplotlib.patches import Patch
+from matplotlib.ticker import MaxNLocator
 
 LU = ["forest_vegetation", "country_vegetation", "pasture_management",
       "agricultural", "mosaic_of_occupations", "forestry", "others"]
@@ -64,39 +65,70 @@ def res_label(ext, shape):
     return f"{(ext[1] - ext[0]) / shape[2]:.2f} km"
 
 
+# Figures of the note are drawn at the width of the page (6.3 in), so that the sizes below are the printed sizes.
+PAGE_WIDTH = 6.3
+TITLE_PT, TEXT_PT = 8.5, 8
+
+
+def bar(fig, im, ax, label=None):
+    cb = fig.colorbar(im, ax=ax, orientation="horizontal", shrink=0.8, pad=0.02, aspect=22)
+    cb.ax.tick_params(labelsize=TEXT_PT, length=2, pad=2)
+    cb.locator = MaxNLocator(nbins=4)
+    cb.update_ticks()
+    if label:
+        cb.set_label(label, fontsize=TEXT_PT, labelpad=1)
+
+
 def drivers(cs, names, ext, mask, out):
     band = {n: cs[i] for i, n in enumerate(names)}
-    fig, axes = plt.subplots(2, 3, figsize=(11, 6.4), constrained_layout=True)
-    # (a) cost of transport to ports, author's discrete legend
+    fig, axes = plt.subplots(2, 3, figsize=(PAGE_WIDTH, 5.1), constrained_layout=True)
+    # (a) network cost to ports, author's discrete legend
     ax = axes[0, 0]
     port = masked(band["e_connport"] / 1e3, mask)
     cm = ListedColormap(PORT_GREYS)
     norm = BoundaryNorm(PORT_BREAKS[:-1] + [3000], cm.N)
     ax.imshow(port, cmap=cm, norm=norm, extent=ext, interpolation="nearest")
     ax.legend(handles=[Patch(fc=c, ec="#555", label=name) for c, name in zip(PORT_GREYS, PORT_LABELS)],
-              title="Generalized cost", loc="lower left", fontsize=7, title_fontsize=7, frameon=False)
-    ax.set_title("(a) Transport cost to ports (e_connport)", fontsize=9)
+              loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, fontsize=TEXT_PT, frameon=False,
+              handlelength=1.2, handletextpad=0.4, columnspacing=0.8, labelspacing=0.25, borderaxespad=0).set_in_layout(False)
+    ax.set_title("(a) Network cost to ports", fontsize=TITLE_PT)
     spec = [
-        ("(b) Distance to unpaved roads, km (e_uroads)", band["e_uroads"] / 1e3, "magma_r", None),
-        ("(c) Distance to railways, km (e_railway)", band["e_railway"] / 1e3, "magma_r", None),
-        ("(d) Protected share (c_ucspas)", band["c_ucspas"], "Greens", (0, 1)),
-        ("(e) Distance to paved roads, km (e_proads)", band["e_proads"] / 1e3, "magma_r", None),
-        ("(f) Distance to municipal seats, km (e_cities)", band["e_cities"] / 1e3, "magma_r", None),
+        ("(b) Unpaved roads", band["e_uroads"] / 1e3, "magma_r", None, "Distance (km)"),
+        ("(c) Railways", band["e_railway"] / 1e3, "magma_r", None, "Distance (km)"),
+        ("(d) Protected areas", band["c_ucspas"], "Greens", (0, 1), "Share of the cell"),
+        ("(e) Paved roads", band["e_proads"] / 1e3, "magma_r", None, "Distance (km)"),
+        ("(f) Municipal seats", band["e_cities"] / 1e3, "magma_r", None, "Distance (km)"),
     ]
-    for ax, (title, arr, cmap, lim) in zip(axes.ravel()[1:], spec):
+    for ax, (title, arr, cmap, lim, label) in zip(axes.ravel()[1:], spec):
         arr = masked(arr, mask)
-        kw = {} if lim is None else dict(vmin=lim[0], vmax=lim[1])
-        if lim is None:
-            kw = dict(vmin=0, vmax=np.nanpercentile(arr, 98))
-        im = ax.imshow(arr, cmap=cmap, extent=ext, interpolation="nearest", **kw)
-        cb = fig.colorbar(im, ax=ax, shrink=0.55, pad=0.01)
-        cb.ax.tick_params(labelsize=7)
-        ax.set_title(title, fontsize=9)
+        lo, hi = lim if lim else (0, np.nanpercentile(arr, 98))
+        im = ax.imshow(arr, cmap=cmap, extent=ext, interpolation="nearest", vmin=lo, vmax=hi)
+        bar(fig, im, ax, label)
+        ax.set_title(title, fontsize=TITLE_PT)
     for ax in axes.ravel():
         style(ax, ext)
-    fig.suptitle(f"Drivers of the verification model on the {res_label(ext, cs.shape)} model grid "
-                 "(BDC AEA, EPSG:10857)", fontsize=10)
-    fig.savefig(out, dpi=300)
+        ax.set_anchor("N")
+    fig.savefig(out, dpi=400)
+    plt.close(fig)
+
+
+def change(cs, names, lucc, ext, mask, out):
+    """The two change maps of the note: forest lost, and pasture and agriculture gained, per cell."""
+    init = np.stack([cs[names.index(n)] for n in LU])
+    final = lucc[:len(LU)]
+    forest = LU.index("forest_vegetation")
+    anth = [LU.index("pasture_management"), LU.index("agricultural")]
+    fig, axes = plt.subplots(1, 2, figsize=(PAGE_WIDTH, 3.4), constrained_layout=True)
+    panels = ((axes[0], init[forest] - final[forest], "Reds", "(a) Forest lost"),
+              (axes[1], final[anth].sum(axis=0) - init[anth].sum(axis=0), "YlOrBr",
+               "(b) Pasture and agriculture gained"))
+    for ax, d, cmap, title in panels:
+        d = masked(d, mask)
+        im = ax.imshow(d, cmap=cmap, vmin=0, vmax=np.nanpercentile(d, 99.8), extent=ext, interpolation="nearest")
+        bar(fig, im, ax, "Share of the cell")
+        ax.set_title(title, fontsize=TITLE_PT)
+        style(ax, ext)
+    fig.savefig(out, dpi=400)
     plt.close(fig)
 
 
@@ -157,7 +189,8 @@ def main():
     sfx = f"_{a.tag}" if a.tag else ""
     drivers(cs, names, ext, mask, out / f"fig_drivers{sfx}.png")
     results(cs, names, lucc, ext, mask, out / f"fig_result{sfx}.png")
-    print("wrote", out / f"fig_drivers{sfx}.png", out / f"fig_result{sfx}.png")
+    change(cs, names, lucc, ext, mask, out / f"fig_change{sfx}.png")
+    print("wrote", *(out / f"fig_{n}{sfx}.png" for n in ("drivers", "result", "change")))
 
 
 if __name__ == "__main__":
