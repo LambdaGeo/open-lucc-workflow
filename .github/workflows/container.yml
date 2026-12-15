@@ -1,9 +1,19 @@
 # The 10.56 km run inside the container, on clean x86-64 and ARM machines. Started by hand (Actions > container > Run
 # workflow). On ARM the comparison may end with DIFFERS (see "Platforms" in the README); the files are kept either way.
+# With run = full, the complete run (both grids, the repeated run and the acceptance criteria) is made on x86-64 only.
+# A job is stopped after 6 hours, so the run is stopped before that and the files written until then are kept.
 name: container
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Run to make in the container
+        type: choice
+        options: [reproduce-10k, full]
+        default: reproduce-10k
 jobs:
   reproduce-10k:
+    if: inputs.run != 'full'
     strategy:
       fail-fast: false
       matrix:
@@ -28,3 +38,34 @@ jobs:
             container-output/runs/
             container-output/results/
             container-output/data/br_10km.tif
+
+  full:
+    if: inputs.run == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - run: make docker-build PLATFORM=linux/amd64
+      - name: Complete run
+        timeout-minutes: 340
+        run: |
+          set -o pipefail
+          lscpu | tee full.machine.txt
+          make docker-full PLATFORM=linux/amd64 2>&1 | tee full.txt
+      - name: Comparison with the reported run
+        if: always()
+        run: |
+          set -o pipefail
+          for g in br_5km br_10km; do
+            python3 scripts/check_expected.py --label $g --run container-output/runs/$g --reported reported/v1.1.0 || true
+          done 2>&1 | tee full.compare.txt
+          test "$(grep -c '^OK .*identical' full.compare.txt)" = 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-full-amd64
+          path: |
+            full*.txt
+            container-output/runs/
+            container-output/results/
+            container-output/data/br_*.tif
