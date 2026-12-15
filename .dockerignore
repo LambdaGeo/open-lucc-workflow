@@ -1,0 +1,11 @@
+.git
+.venv
+container-output
+data
+build
+runs
+results
+logs
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache

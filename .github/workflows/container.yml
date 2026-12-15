@@ -1,0 +1,30 @@
+# The 10.56 km run inside the container, on clean x86-64 and ARM machines. Started by hand (Actions > container > Run
+# workflow). On ARM the comparison may end with DIFFERS (see "Platforms" in the README); the files are kept either way.
+name: container
+on: workflow_dispatch
+jobs:
+  reproduce-10k:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, platform: linux/amd64, name: amd64}
+          - {runner: ubuntu-24.04-arm, platform: linux/arm64, name: arm64}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - run: make docker-build PLATFORM=${{ matrix.platform }}
+      - run: make docker-small PLATFORM=${{ matrix.platform }}
+      - run: |
+          set -o pipefail
+          make docker-reproduce-10k PLATFORM=${{ matrix.platform }} 2>&1 | tee reproduce-10k.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-${{ matrix.name }}
+          path: |
+            reproduce-10k.txt
+            container-output/runs/
+            container-output/results/
+            container-output/data/br_10km.tif
