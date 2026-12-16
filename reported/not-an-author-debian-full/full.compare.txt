@@ -1,0 +1,6 @@
+== br_10km
+OK  br_10km: identical to the reported run (input and output SHA-256, iterations)
+== br_5km
+OK  br_5km: identical to the reported run (input and output SHA-256, iterations)
+== br_5km_repeat
+OK  br_5km_repeat: identical to the reported run (input and output SHA-256, iterations)
