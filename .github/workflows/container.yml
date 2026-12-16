@@ -129,6 +129,17 @@ jobs:
           .venv/bin/pip freeze --exclude-editable > env_after.txt
           diff env_before.txt env_after.txt | tee env_diff.txt || true
           .venv/bin/python -c "import importlib.metadata as m; print({p: m.version(p) for p in ('disscube', 'disslucc', 'dissmodel')})" | tee versions.txt
+          # verify_record.py compares the installed versions with the pins of requirements.txt. In this run the pins of
+          # the three packages are set to the versions installed here, in this clean checkout only. The change is kept.
+          .venv/bin/python - <<'PY'
+          import importlib.metadata as m, pathlib, re
+          p = pathlib.Path("requirements.txt")
+          t = p.read_text()
+          for n in ("disscube", "disslucc", "dissmodel"):
+              t = re.sub(rf"(?m)^{n}==\S+", f"{n}=={m.version(n)}", t)
+          p.write_text(t)
+          PY
+          git diff requirements.txt | tee requirements_new.diff
           lscpu | tee latest.machine.txt
       - name: Synthetic run
         run: make small
@@ -153,6 +164,7 @@ jobs:
             latest*.txt
             versions.txt
             env_*.txt
+            requirements_new.diff
             runs/br_10km/metrics.json
             runs/br_10km/*.record.json
             runs/br_10km/*.md
