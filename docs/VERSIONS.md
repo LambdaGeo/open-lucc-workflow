@@ -2,7 +2,8 @@
 
 | Component | Version | DOI |
 |---|---|---|
-| open-lucc-workflow | 1.1.0 | 10.5281/zenodo.23415814 (1.0.0: 10.5281/zenodo.23287890) |
+| open-lucc-workflow | 1.2.0 | the DOI of the release is on the Zenodo record of the repository (1.1.0: 10.5281/zenodo.23415814; 1.0.0: 10.5281/zenodo.23287890) |
+| input layers (INCRA et al., 2026) | 1.0.0 | 10.5281/zenodo.25246455 (unmodified copies of four sources) |
 | dissmodel | 0.6.6 | 10.5281/zenodo.23246106 (confirm version vs concept DOI) |
 | disscube | 0.6.0 | 10.5281/zenodo.23365403 (0.5.0: 10.5281/zenodo.23172450) |
 | disslucc | 0.5.0 | 10.5281/zenodo.23219338 |
@@ -36,6 +37,18 @@ tolerance 1,000 km2; at most 1,276 iterations in a year, limit 3,000), repeat id
 class against the coarser grid 0.0021 of the mapped area (limit 0.005). The peak memory is that of the model run; the grid
 build peaks near 1 GB (`reported/v1.1.0/grid5k.time.log`), and the whole `make full` process tree reached 1.05 GB
 (`reported/v1.1.0/full.time.log`). The record is in `reported/v1.1.0/`; `make check-reported` audits it in seconds.
+
+## Runs in the container (v1.2.0)
+The complete run (`make docker-full`) was repeated in the container (`open-lucc-workflow:1.2.0`) on an x86-64 server of
+GitHub Actions (Intel Xeon 6975P-C, 4 virtual CPUs, Python 3.12.3), with the sources downloaded from the declared addresses.
+The input and output SHA-256 of both grids and the iterations of every year were identical to those of the reported run
+(`full.compare.txt`). The model took 1,576.6 s at 10.56 km (398 MB) and 8,007.3 s at 5.28 km (801 MB), and the repeat run
+at 5.28 km took 7,930.1 s with the same output bytes. Acceptance: demand met (largest error 999.75 km2), repeat identical,
+area per class against the coarser grid 0.0021 of the mapped area. The record is in
+`reported/container-github-amd64-full/`.
+
+Earlier container runs: the 10.56 km run on GitHub Actions in `reported/container-github-amd64/` (1,614.1 s, 397.5 MB, identical)
+and the one on the desktop of the first author in `reported/container-amd64/`.
 
 ## Earlier run (v1.0.0, superseded)
 The first run of the workflow (an earlier version of the verification model), from the commit `55c41cd`; its record is in

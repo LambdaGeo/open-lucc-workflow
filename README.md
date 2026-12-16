@@ -2,12 +2,12 @@
 
 <p align="center">
   <img src="docs/graphical_abstract.png" width="525"
-       alt="Four checks of the workflow, numbered 1 to 4 in the figure (E1 to E4 in the note): references regenerated from TerraME and LuccME in a Docker image; the DisSCube spatial benchmark against TerraME Fill; the DisSLUCC dynamic benchmark against LuccME runs; and the make full run over Brazil on the 10.56 and 5.28 km grids, a Python-only run that is not compared with TerraME.">
+       alt="Four checks of the workflow, numbered 1 to 4 in the figure (the reference, operator, component and workflow checks, E1 to E4 in the first version of the note): references regenerated from TerraME and LuccME in a Docker image; the DisSCube spatial benchmark against TerraME Fill; the DisSLUCC dynamic benchmark against LuccME runs; and the make full run over Brazil on the 10.56 and 5.28 km grids, a Python-only run that is not compared with TerraME.">
 </p>
 
-*Overview. The four panels are the four checks of the note, E1 to E4. E1 to E3 are the references and the two benchmarks,
+*Overview. The four panels are the four checks of the note: the reference, operator, component and workflow checks (E1 to E4 in the first version). The first three are the references and the two benchmarks,
 each of which can be repeated on your own machine (the references in a container, the benchmarks with `pip` and `make`);
-E4, `make full`, runs the workflow over Brazil on top of the components they verify. The maps in E4 are a verification
+the workflow check, `make full`, runs the workflow over Brazil on top of the components they verify. The maps of the workflow check are a verification
 run, not a land-use projection.*
 
 Companion repository of the Technical Note (Big Earth Data): an end-to-end, open and traceable
@@ -31,20 +31,20 @@ anyone can verify).
 
 ## One entry point, four checks
 This repository is the single entry point: it holds the declared sources, the model, the acceptance criteria and the
-record of the reported run (E4), and it points to the other three checks.
+record of the reported run (the workflow check, E4), and it points to the other three checks.
 
 | Check | What it shows | Where it lives |
 |---|---|---|
-| E1. References | The TerraME/LuccME references can be regenerated from a pinned container | [terrame-docker](https://github.com/LambdaGeo/terrame-docker) 0.4.2 (DOI 10.5281/zenodo.23160784); the references are in [luccme-goldens](https://github.com/LambdaGeo/luccme-goldens) 1.1.0 (DOI 10.5281/zenodo.23161342) |
-| E2. Spatial parity | DisSCube derives the same variables as the TerraME Fill from the same raw layers | [disscube-benchmark](https://github.com/LambdaGeo/disscube-benchmark) 1.1.0 (DOI 10.5281/zenodo.23366475) |
-| E3. Dynamic parity | DisSLUCC reproduces the LuccME laboratories of luccme-goldens | [disslucc-benchmark](https://github.com/LambdaGeo/disslucc-benchmark) 0.2.2 (DOI 10.5281/zenodo.23224097) |
-| E4. The workflow over Brazil | The whole chain, from declared sources to allocated maps, meets criteria fixed in advance | this repository (`make full`) |
+| E1. Reference check | The TerraME/LuccME references can be regenerated from a pinned container | [terrame-docker](https://github.com/LambdaGeo/terrame-docker) 0.4.2 (DOI 10.5281/zenodo.23160784); the references are in [luccme-goldens](https://github.com/LambdaGeo/luccme-goldens) 1.1.0 (DOI 10.5281/zenodo.23161342) |
+| E2. Operator check (spatial parity) | DisSCube derives the same variables as the TerraME Fill from the same raw layers | [disscube-benchmark](https://github.com/LambdaGeo/disscube-benchmark) 1.1.0 (DOI 10.5281/zenodo.23366475) |
+| E3. Component check (dynamic parity) | DisSLUCC reproduces the LuccME laboratories of luccme-goldens | [disslucc-benchmark](https://github.com/LambdaGeo/disslucc-benchmark) 0.2.2 (DOI 10.5281/zenodo.23224097) |
+| E4. Workflow check (over Brazil) | The whole chain, from declared sources to allocated maps, meets criteria fixed in advance | this repository (`make full`) |
 
 > **🗺 Repository map.** The repositories above, the DisSModel packages and the study cases are part of one
 > ecosystem. The **[repository map](https://dissmodel.github.io/repository-map.html)** shows how they connect, from the
 > TerraME/LuccME references to this workflow.
 
-The levels below are the ways of repeating E4.
+The note calls these the reference, operator, component and workflow checks, and E1 to E4 are the labels of the first version. The levels below are the ways of repeating the workflow check.
 
 ## Check the result quickly
 You do not need to run the six-and-a-half-hour computation to check the work. Pick the level you have time for:
@@ -111,7 +111,7 @@ Downloads and outputs go to `container-output/`, and the versions of the compile
 `container-output/results/library_versions.json`. The image is built for `linux/amd64`, also on an ARM computer,
 where Docker emulates that processor and the run is slower. `PLATFORM=linux/arm64` builds it without emulation, and
 the checksums of the files may then differ from the reported ones (see Platforms). A container fixes the software and
-not the processor.
+not the processor. The complete run was also made in the container on an x86-64 server of GitHub Actions, with files identical to those of the reported run on both grids (`reported/container-github-amd64-full/`, `docs/VERSIONS.md`).
 
 ### When a provider does not answer
 The software is fixed, but the data come from the servers of the providers. If one of them is down or refuses the
@@ -217,10 +217,10 @@ On macOS older than 15, `pip` may not find a binary wheel of `rasterio` for Appl
 which needs GDAL installed on the system; this was not tested here.
 
 ## Cite
-Costa, S. S., Bezerra, D. da S., & Alves, J. M. P. (2026). *Open LUCC workflow: traceable land-use change modelling from open data* (Version v1.1.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23415814
+Costa, S. S., Bezerra, D. da S., & Alves, J. M. P. (2026). *Open LUCC workflow: traceable land-use change modelling from open data* (Version v1.2.0) [Computer software]. Zenodo. The DOI of each version, and the one that covers all versions, are on the Zenodo record https://doi.org/10.5281/zenodo.23415814 (version 1.1.0, the reported run).
 
 ## Licences
-The source code is under the MIT licence (`LICENSE`). The results, metrics, reports and run records that the repository produces or stores are under CC BY 4.0, to the extent of our rights (`LICENSE-DATA`). The input layers are not ours: each follows the terms of its source (`docs/DATA.md`). The copies of three layers in the GitHub release `data-preview` keep the terms of their sources. This is not legal advice.
+The source code is under the MIT licence (`LICENSE`). The results, metrics, reports and run records that the repository produces or stores are under CC BY 4.0, to the extent of our rights (`LICENSE-DATA`). The input layers are not ours: each follows the terms of its source (`docs/DATA.md`). Unmodified copies of four of the layers are archived on Zenodo (doi 10.5281/zenodo.25246455) and, for the downloads of the workflow, in the GitHub release `data-preview`. They keep the terms of their sources. This is not legal advice.
 
 ## Status
 `make small` and `make full` have been run (Linux, Python 3.12.3); `make reproduce-10k` was repeated on four more computers, one of them a Mac (see Platforms). `make full` took 6 h 31 min: the 5.28 km model run took
