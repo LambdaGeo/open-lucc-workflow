@@ -79,7 +79,7 @@ The wrapper below was used in the reported runs and is kept as part of their rec
 
 - Remove `scripts/_run_with_progress.py` (provisional wrapper that prints one progress line per year). Add the equivalent `logging` record per year to disslucc (iterations, maximum error, time), release it, pin the new version here and in `requirements.txt`, and make `scripts/run_experiment.py` call `python -m disslucc.executors.saturation` again. Re-run the reported runs with the pinned version (results do not change; the record does).
 
-- **DisSCube: `percentage` for vector sources (pending; optional before submission, otherwise after).** In DisSCube 0.5.0 and 0.6.0 the class
+- **DisSCube: `percentage` for vector sources (pending; after the revision).** In DisSCube 0.5.0 and 0.6.0 the class
   operators (`percentage`, `majority`, `minority`) ignore the attributes of a vector source, so `ag_apti_B` and `ag_apti_MB` do not hold
   aptitude classes (docs/PARAMETERIZATION.md, section 8) and the verification model runs without the aptitude driver that LuccME-BR has.
   What is missing: an option to say which attribute holds the class, and a `percentage` that returns the share of the cell covered by

@@ -54,7 +54,7 @@ You do not need to run the six-and-a-half-hour computation to check the work. Pi
 | 0. Audit the record | `make check-reported` | seconds | The reported runs meet the criteria of `acceptance.toml`, from their recorded metrics (no model run) |
 | 1. Smoke test | `make small` | about 15 s | The pipeline runs offline on a synthetic raster and a repeat run is identical. The allocation converges without iterations in this case, so the allocation loop is tested by the component check and by levels 2 and 3, not here |
 | 2. Reproduce on real data | `make reproduce-10k` | 40 to 90 min, depending on the computer (39 min measured) | Builds the 10.56 km grid from the open sources, runs the model and prints `OK` or `DIFFERS` against the reported run (same input and output SHA-256) |
-| 3. Full run of the authors | `make full` | about 6.5 h | Both grids, the repeat run at 5.28 km and the three acceptance checks |
+| 3. Full run | `make full` | 5 to 8.5 h, depending on the computer (6.5 h measured by the authors) | Both grids, the repeat run at 5.28 km and the three acceptance checks |
 
 Level 2 is the check we ask of a reviewer. The 5.28 km run (level 3) shows that the same chain scales to 307,000
 cells; its results are archived in `reported/`. After `make reproduce-10k`, `OK ... identical` means the same
@@ -225,5 +225,5 @@ The source code is under the MIT licence (`LICENSE`). The results, metrics, repo
 
 ## Status
 `make small` and `make full` have been run (Linux, Python 3.12.3); `make reproduce-10k` was repeated on four more computers, one of them a Mac (see Platforms). `make full` took 6 h 31 min: the 5.28 km model run took
-173 min (794 MB) and the 10.56 km run 36 min (384 MB). The three acceptance checks pass; the hashes of the input rasters and of
+173 min (794 MB) and the 10.56 km run 36 min (384 MB). It was repeated on three more computers (4 h 59 min in the container on a GitHub server, 7 h 6 min and 8 h 22 min on two other computers) with identical files. The three acceptance checks pass; the hashes of the input rasters and of
 the outputs are in `docs/VERSIONS.md`, and the record is in `reported/v1.1.0`.
