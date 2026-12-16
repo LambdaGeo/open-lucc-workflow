@@ -7,8 +7,8 @@
 #   make grid-10k       build only the 10.56 km grid (~77 k cells; ~1 min)
 #   make grid-5k        build only the 5.28 km grid (~307 k cells; ~3 min, peak ~1 GB RAM)
 #   make run-10k        grid + model on the 10.56 km grid only (40 to 90 min); writes runs/br_10km
-#   make run-5k         grid + model on the 5.28 km grid only (~2.5 h); writes runs/br_5km
-#   make full           Brazil, from open data (needs network; the model run at 5.28 km is the heavy step: 133 to 231 min and 0.8 to 1.2 GB at the highest, depending on the computer, as recorded in the article and in reported/)
+#   make run-5k         grid + model on the 5.28 km grid only (2 to 4 h, depending on the computer); writes runs/br_5km
+#   make full           Brazil, from open data (needs network; the model run at 5.28 km is the heavy step: 133 to 247 min and 0.8 to 0.9 GB for the model, depending on the computer; the whole process reaches 1.05 to 1.19 GB while the input raster is built, as recorded in the article and in reported/)
 #   make reproduce-10k  the reviewer's path: grid + model at 10.56 km (40 to 90 min), then compare with the reported run
 #   make check-reported audit the reported runs against acceptance.toml from their recorded metrics (seconds, no model run)
 #   make verify         verify the experiment records of every run (hashes, versions)
