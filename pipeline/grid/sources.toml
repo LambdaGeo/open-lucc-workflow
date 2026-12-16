@@ -87,7 +87,7 @@ type = "file"
 path = "zip://mma/shp_cnuc_2024_02.zip!cnuc_2024_02.shp"
 read = { columns = ["grupo", "cria_ano"], where = "grupo NOT LIKE 'Uso%' AND (cria_ano LIKE '%-19__' OR cria_ano LIKE '%-200_' OR cria_ano LIKE '%-2010' OR cria_ano LIKE '%-2011' OR cria_ano LIKE '%-2012' OR cria_ano LIKE '%-2013' OR cria_ano LIKE '%-2014' OR cria_ano LIKE '%-2015' OR cria_ano LIKE '%-2016')" }
 # origin (MMA, CC BY): https://dados.mma.gov.br/dataset/44b6dc8a-dc82-4a84-8d95-1b0da7c85dac/resource/9ec98f66-44ad-4397-8583-a1d9cc3a9835/download/shp_cnuc_2024_02.zip
-url = "https://github.com/LambdaGeo/open-lucc-workflow/releases/download/data-preview/shp_cnuc_2024_02.zip"
+url = "https://zenodo.org/records/25246455/files/shp_cnuc_2024_02.zip?download=1"
 sha256 = "f9ebd906f7a2c1fa29ecc7203386631fcaa0f4c05be75335c5d6011f0a6ad534"
 
 # FUNAI publishes the layer through a live WFS (monthly updates, and a server certificate chain that Python does not
@@ -98,7 +98,7 @@ id = "funai_ti"
 type = "file"
 path = "zip://funai/tis_poligonais.zip"
 read = { where = "fase_ti = 'Regularizada'" }
-url = "https://github.com/LambdaGeo/open-lucc-workflow/releases/download/data-preview/tis_poligonais.zip"
+url = "https://zenodo.org/records/25246455/files/tis_poligonais.zip?download=1"
 sha256 = "fc7ffed5b82cb1eb2e240575f24d7a407402901f5a1ecfd73c78ae876c759db5"
 
 [[source]]
@@ -112,7 +112,7 @@ type = "file"
 path = "zip://incra/Assentamento_Brasil.zip"
 read = { where = "nome_proje NOT LIKE 'RESEX %' AND nome_proje NOT LIKE 'RDS %' AND nome_proje NOT LIKE 'FLONA %' AND nome_proje NOT LIKE 'FLOE %' AND nome_proje NOT LIKE 'PAE %' AND nome_proje NOT LIKE 'PDS %' AND nome_proje NOT LIKE 'PAF %'" }
 # origin (INCRA): https://certificacao.incra.gov.br/csv_shp/zip/Assentamento%20Brasil.zip (file not versioned; provisional copy)
-url = "https://github.com/LambdaGeo/open-lucc-workflow/releases/download/data-preview/Assentamento_Brasil.zip"
+url = "https://zenodo.org/records/25246455/files/Assentamento_Brasil.zip?download=1"
 sha256 = "4b9eebb30396e0a24c3d486825309e5533d99d02c18c221b684803f0a1475efe"
 
 # ── Urban centres
