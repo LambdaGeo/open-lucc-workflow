@@ -16,6 +16,8 @@
 | brmangue-dissmodel | 0.5.0 | 10.5281/zenodo.23240385 |
 | brmangue-terrame | 0.1.0 | 10.5281/zenodo.23240318 |
 
+The input layers of CNUC, FUNAI and INCRA are downloaded from the Zenodo deposit 10.5281/zenodo.25246455 from v1.2.0 on. The runs of v1.1.0 and the container runs recorded in `reported/` used the `data-preview` release of this repository, with the same files and checksums.
+
 Environment of the reported run: `reported/v1.1.0/requirements.lock` lists the exact version of every package installed in the
 virtual environment (`pip freeze`), and `reported/v1.1.0/machine.txt` describes the machine. The lock file has no hashes: the
 SHA-256 of the PyPI wheels is not recorded, so the pins fix versions, not files.

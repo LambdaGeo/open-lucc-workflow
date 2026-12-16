@@ -10,7 +10,7 @@
 #     10.5281/zenodo.10611737, exists and is not used);
 #   - state roads (SNV), railways and municipal seats: ANA metadata catalogue (DNIT and IBGE data), original address;
 #   - conservation units (CNUC 2024-02, protection-integral group created up to 2016): MMA open data portal, CC BY;
-#   - indigenous lands (FUNAI, `Regularizada`): WFS of FUNAI (live, monthly); unmodified copy in the provisional data release (data-preview);
+#   - indigenous lands (FUNAI, `Regularizada`): WFS of FUNAI (live, monthly); unmodified copy in the Zenodo deposit 10.5281/zenodo.25246455;
 #   - rural settlements: INCRA, Acervo Fundiário (layer "Assentamento Brasil"); CC BY according to the open data portal record (15 Dec 2026); INCRA was asked in October 2026 and has not replied;
 #   - IBGE: original address, not copied (see docs/DATA.md);
 #   - TerraME GPM data (road network and ports): github.com/TerraME/gpm at commit
@@ -91,7 +91,7 @@ url = "https://zenodo.org/records/25246455/files/shp_cnuc_2024_02.zip?download=1
 sha256 = "f9ebd906f7a2c1fa29ecc7203386631fcaa0f4c05be75335c5d6011f0a6ad534"
 
 # FUNAI publishes the layer through a live WFS (monthly updates, and a server certificate chain that Python does not
-# verify), so the file is served from a provisional copy (unmodified, accessed 2026-10) with a pinned SHA-256.
+# verify), so the file is served from an unmodified copy (accessed 2026-10), archived on Zenodo (10.5281/zenodo.25246455), with a pinned SHA-256.
 # origin: https://geoserver.funai.gov.br/geoserver/Funai/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=Funai%3Atis_poligonais&maxFeatures=10000&outputFormat=SHAPE-ZIP
 [[source]]
 id = "funai_ti"
@@ -111,7 +111,7 @@ id = "settlements"
 type = "file"
 path = "zip://incra/Assentamento_Brasil.zip"
 read = { where = "nome_proje NOT LIKE 'RESEX %' AND nome_proje NOT LIKE 'RDS %' AND nome_proje NOT LIKE 'FLONA %' AND nome_proje NOT LIKE 'FLOE %' AND nome_proje NOT LIKE 'PAE %' AND nome_proje NOT LIKE 'PDS %' AND nome_proje NOT LIKE 'PAF %'" }
-# origin (INCRA): https://certificacao.incra.gov.br/csv_shp/zip/Assentamento%20Brasil.zip (file not versioned; provisional copy)
+# origin (INCRA): https://certificacao.incra.gov.br/csv_shp/zip/Assentamento%20Brasil.zip (file not versioned; unmodified copy archived on Zenodo)
 url = "https://zenodo.org/records/25246455/files/Assentamento_Brasil.zip?download=1"
 sha256 = "4b9eebb30396e0a24c3d486825309e5533d99d02c18c221b684803f0a1475efe"
 
