@@ -1,6 +1,8 @@
 # The 10.56 km run inside the container, on clean x86-64 and ARM machines. Started by hand (Actions > container > Run
 # workflow). On ARM the comparison may end with DIFFERS (see "Platforms" in the README); the files are kept either way.
 # With run = full, the complete run (both grids, the repeated run and the acceptance criteria) is made on x86-64 only.
+# With run = latest, the 10.56 km run is made without the container, with the pinned environment of the reported run and
+# only DisSCube, DisSLUCC and DisSModel replaced by their newest versions (the versions are printed and kept).
 # A job is stopped after 6 hours, so the run is stopped before that and the files written until then are kept.
 name: container
 on:
@@ -9,11 +11,11 @@ on:
       run:
         description: Run to make in the container
         type: choice
-        options: [reproduce-10k, full]
+        options: [reproduce-10k, full, latest]
         default: reproduce-10k
 jobs:
   reproduce-10k:
-    if: inputs.run != 'full'
+    if: inputs.run == 'reproduce-10k'
     strategy:
       fail-fast: false
       matrix:
@@ -104,3 +106,56 @@ jobs:
             container-output/runs/
             container-output/results/
             container-output/data/br_*.tif
+
+  # Same code, same pinned libraries (requirements.lock) and same sources as the reported run. Only the three packages
+  # of the workflow are replaced by the newest versions on PyPI. The Python of the runner is the one of Ubuntu 24.04.
+  latest:
+    if: inputs.run == 'latest'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Environment of the reported run
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/pip install --no-deps -r requirements.lock
+          .venv/bin/pip check
+          .venv/bin/pip freeze --exclude-editable > env_before.txt
+      - name: Newest versions of the three packages
+        run: |
+          .venv/bin/pip install --no-deps --upgrade disscube disslucc dissmodel
+          .venv/bin/pip check
+          .venv/bin/pip freeze --exclude-editable > env_after.txt
+          diff env_before.txt env_after.txt | tee env_diff.txt || true
+          .venv/bin/python -c "import importlib.metadata as m; print({p: m.version(p) for p in ('disscube', 'disslucc', 'dissmodel')})" | tee versions.txt
+          lscpu | tee latest.machine.txt
+      - name: Synthetic run
+        run: make small
+      - name: Downloads
+        timeout-minutes: 60
+        run: |
+          for i in $(seq 1 10); do
+            if .venv/bin/disscube fetch pipeline/grid/sources.toml; then exit 0; fi
+            echo "attempt $i failed, next one in 2 minutes"
+            sleep 120
+          done
+          exit 1
+      - name: 10.56 km run and comparison with the reported run
+        run: |
+          set -o pipefail
+          make reproduce-10k 2>&1 | tee latest.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: latest-packages-amd64
+          path: |
+            latest*.txt
+            versions.txt
+            env_*.txt
+            runs/br_10km/metrics.json
+            runs/br_10km/*.record.json
+            runs/br_10km/*.md
+            runs/br_10km/executor.log
+            results/
+            data/br_10km.tif
