@@ -113,8 +113,17 @@ jobs:
     if: inputs.run == 'latest'
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    env:
+      XDG_CACHE_HOME: ${{ github.workspace }}/container-output/cache
     steps:
       - uses: actions/checkout@v4
+      # The server of one provider (ANA) sometimes refuses the downloads from the servers of GitHub (error 403). The
+      # files kept by an earlier run are reused, and every file is checked by SHA-256 before it is used.
+      - uses: actions/cache/restore@v4
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-latest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-
       - name: Environment of the reported run
         run: |
           python3 --version
@@ -156,6 +165,11 @@ jobs:
         run: |
           set -o pipefail
           make reproduce-10k 2>&1 | tee latest.txt
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-latest-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
