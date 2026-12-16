@@ -62,7 +62,7 @@ input raster and the same output bytes as the reported run. `OK ... numerically 
 raster and class areas that agree to 1e-6 of the mapped area, which can happen across operating systems or
 library builds (see Windows below); `DIFFERS` prints what differs, including the installed package versions.
 On a platform other than x86-64 Linux or WSL2, read `DIFFERS` with the section "Platforms" below before
-concluding that a run is wrong.
+concluding that a run is wrong. Download the sources with `make`, which uses the downloader of DisSCube: some hosts, such as Zenodo, refuse generic HTTP clients.
 
 ## Workflow stages (E4)
 Five stages, each leaving a named artifact that a check reads:

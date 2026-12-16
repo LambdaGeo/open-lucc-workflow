@@ -11,7 +11,7 @@
 #   - state roads (SNV), railways and municipal seats: ANA metadata catalogue (DNIT and IBGE data), original address;
 #   - conservation units (CNUC 2024-02, protection-integral group created up to 2016): MMA open data portal, CC BY;
 #   - indigenous lands (FUNAI, `Regularizada`): WFS of FUNAI (live, monthly); unmodified copy in the provisional data release (data-preview);
-#   - rural settlements: INCRA, Acervo Fundiário (layer "Assentamento Brasil"); licence to be confirmed with INCRA;
+#   - rural settlements: INCRA, Acervo Fundiário (layer "Assentamento Brasil"); CC BY according to the open data portal record (15 Dec 2026); INCRA was asked in October 2026 and has not replied;
 #   - IBGE: original address, not copied (see docs/DATA.md);
 #   - TerraME GPM data (road network and ports): github.com/TerraME/gpm at commit
 #     3aa0e91498f37d1b55adbe54d5d0fda3137f251f (last commit, 6 Dec 2019). The files are the same as before
