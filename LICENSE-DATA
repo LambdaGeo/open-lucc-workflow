@@ -16,8 +16,9 @@ Not covered by this licence
 
 The input rasters and vectors are not ours. Each one follows the terms of its
 source, listed in docs/DATA.md and in pipeline/grid/sources.toml. The copies of
-three layers kept in the GitHub release `data-preview` are shown only so the
-workflow can run, and keep the terms of their sources.
+four layers archived on Zenodo (doi 10.5281/zenodo.25246455) are shown only so
+the workflow can run, and keep the terms of their sources. The GitHub release
+`data-preview` holds the same three files for the versions up to 1.1.0.
 
 The source code is under the MIT licence (file LICENSE).
 
