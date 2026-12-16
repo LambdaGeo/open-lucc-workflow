@@ -52,7 +52,7 @@ You do not need to run the six-and-a-half-hour computation to check the work. Pi
 | Level | Command | Time | What it shows |
 |---|---|---|---|
 | 0. Audit the record | `make check-reported` | seconds | The reported runs meet the criteria of `acceptance.toml`, from their recorded metrics (no model run) |
-| 1. Smoke test | `make small` | about 15 s | The pipeline runs offline on a synthetic raster and a repeat run is identical |
+| 1. Smoke test | `make small` | about 15 s | The pipeline runs offline on a synthetic raster and a repeat run is identical. The allocation converges without iterations in this case, so the allocation loop is tested by the component check and by levels 2 and 3, not here |
 | 2. Reproduce on real data | `make reproduce-10k` | 40 to 90 min, depending on the computer (39 min measured) | Builds the 10.56 km grid from the open sources, runs the model and prints `OK` or `DIFFERS` against the reported run (same input and output SHA-256) |
 | 3. Full run of the authors | `make full` | about 6.5 h | Both grids, the repeat run at 5.28 km and the three acceptance checks |
 
