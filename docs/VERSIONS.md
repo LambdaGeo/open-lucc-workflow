@@ -50,6 +50,15 @@ area per class against the coarser grid 0.0021 of the mapped area. The record is
 Earlier container runs: the 10.56 km run on GitHub Actions in `reported/container-github-amd64/` (1,614.1 s, 397.5 MB, identical)
 and the one on the desktop of the first author in `reported/container-amd64/`.
 
+## Run with the newest packages (10.56 km)
+The 10.56 km run was repeated on an x86-64 server of GitHub Actions (AMD EPYC 7763, 4 CPUs), without a container. The environment of
+the reported run was installed from `requirements.lock`, and only DisSCube, DisSLUCC and DisSModel were replaced by their newest
+versions, which were DisSCube 0.6.1, DisSLUCC 0.6.0 and DisSModel 0.7.0 (`versions.txt`, `env_diff.txt`). The pins of these three
+packages in `requirements.txt` were set to the installed versions in the checkout of the run only (`requirements_new.diff`), so
+that `verify_record.py` could check the record. The input and output SHA-256 and the iterations of every year were identical to
+those of the reported run (`latest.txt`, `check_expected.py`). The model took 1,681.5 s with a peak of 391.6 MB. The record is in
+`reported/latest-packages-amd64/`. The 5.28 km grid was not repeated.
+
 ## Earlier run (v1.0.0, superseded)
 The first run of the workflow (an earlier version of the verification model), from the commit `55c41cd`; its record is in
 `reported/v1.0.0/`. Its input hashes were `79664844…` (10.56 km) and `327d4cf3…` (5.28 km); it is kept for history and is not
