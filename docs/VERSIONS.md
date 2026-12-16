@@ -2,7 +2,7 @@
 
 | Component | Version | DOI |
 |---|---|---|
-| open-lucc-workflow | 1.2.0 | the DOI of the release is on the Zenodo record of the repository (1.1.0: 10.5281/zenodo.23415814; 1.0.0: 10.5281/zenodo.23287890) |
+| open-lucc-workflow | 1.2.0 | version DOI assigned at the release; all versions: 10.5281/zenodo.23287889 (1.1.0: 10.5281/zenodo.23415814; 1.0.0: 10.5281/zenodo.23287890) |
 | input layers (INCRA et al., 2026) | 1.0.0 | 10.5281/zenodo.25246455 (unmodified copies of four sources) |
 | dissmodel | 0.6.6 | 10.5281/zenodo.23246106 (confirm version vs concept DOI) |
 | disscube | 0.6.0 | 10.5281/zenodo.23365403 (0.5.0: 10.5281/zenodo.23172450) |

@@ -217,7 +217,7 @@ On macOS older than 15, `pip` may not find a binary wheel of `rasterio` for Appl
 which needs GDAL installed on the system; this was not tested here.
 
 ## Cite
-Costa, S. S., Bezerra, D. da S., & Alves, J. M. P. (2026). *Open LUCC workflow: traceable land-use change modelling from open data* (Version v1.2.0) [Computer software]. Zenodo. The DOI of each version, and the one that covers all versions, are on the Zenodo record https://doi.org/10.5281/zenodo.23415814 (version 1.1.0, the reported run).
+Costa, S. S., Bezerra, D. da S., & Alves, J. M. P. (2026). *Open LUCC workflow: traceable land-use change modelling from open data* (Version v1.2.0) [Computer software]. Zenodo. The DOI that covers all versions is 10.5281/zenodo.23287889 (https://doi.org/10.5281/zenodo.23287889), and each version has its own DOI on the same record (1.1.0, the reported run, is 10.5281/zenodo.23415814).
 
 ## Licences
 The source code is under the MIT licence (`LICENSE`). The results, metrics, reports and run records that the repository produces or stores are under CC BY 4.0, to the extent of our rights (`LICENSE-DATA`). The input layers are not ours: each follows the terms of its source (`docs/DATA.md`). Unmodified copies of four of the layers are archived on Zenodo (doi 10.5281/zenodo.25246455) and, for the downloads of the workflow, in the GitHub release `data-preview`. They keep the terms of their sources. This is not legal advice.

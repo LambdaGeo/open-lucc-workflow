@@ -17,4 +17,5 @@ authors:
     orcid: "https://orcid.org/0009-0003-7212-4870"
 license: MIT
 version: "1.2.0"
+doi: "10.5281/zenodo.23287889"
 repository-code: "https://github.com/LambdaGeo/open-lucc-workflow"
