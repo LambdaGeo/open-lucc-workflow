@@ -35,9 +35,9 @@ record of the reported run (the workflow check, E4), and it points to the other 
 
 | Check | What it shows | Where it lives |
 |---|---|---|
-| E1. Reference check | The TerraME/LuccME references can be regenerated from a pinned container | [terrame-docker](https://github.com/LambdaGeo/terrame-docker) 0.4.2 (DOI 10.5281/zenodo.23160784); the references are in [luccme-goldens](https://github.com/LambdaGeo/luccme-goldens) 1.1.0 (DOI 10.5281/zenodo.23161342) |
+| E1. Reference check | The TerraME/LuccME references can be regenerated from a pinned container | [terrame-docker](https://github.com/LambdaGeo/terrame-docker) 0.4.2 (DOI 10.5281/zenodo.23160784); the references are in [luccme-goldens](https://github.com/LambdaGeo/luccme-goldens) 1.2.0 (DOI 10.5281/zenodo.23366244) |
 | E2. Operator check (spatial parity) | DisSCube derives the same variables as the TerraME Fill from the same raw layers | [disscube-benchmark](https://github.com/LambdaGeo/disscube-benchmark) 1.1.0 (DOI 10.5281/zenodo.23366475) |
-| E3. Component check (dynamic parity) | DisSLUCC reproduces the LuccME laboratories of luccme-goldens | [disslucc-benchmark](https://github.com/LambdaGeo/disslucc-benchmark) 0.2.2 (DOI 10.5281/zenodo.23224097) |
+| E3. Component check (dynamic parity) | DisSLUCC reproduces the LuccME laboratories of luccme-goldens | [disslucc-benchmark](https://github.com/LambdaGeo/disslucc-benchmark) 0.3.0 (DOI 10.5281/zenodo.24890370) |
 | E4. Workflow check (over Brazil) | The whole chain, from declared sources to allocated maps, meets criteria fixed in advance | this repository (`make full`) |
 
 > **🗺 Repository map.** The repositories above, the DisSModel packages and the study cases are part of one
@@ -53,7 +53,7 @@ You do not need to run the six-and-a-half-hour computation to check the work. Pi
 |---|---|---|---|
 | 0. Audit the record | `make check-reported` | seconds | The reported runs meet the criteria of `acceptance.toml`, from their recorded metrics (no model run) |
 | 1. Smoke test | `make small` | about 15 s | The pipeline runs offline on a synthetic raster and a repeat run is identical |
-| 2. Reproduce on real data | `make reproduce-10k` | about 40 min (39 min measured) | Builds the 10.56 km grid from the open sources, runs the model and prints `OK` or `DIFFERS` against the reported run (same input and output SHA-256) |
+| 2. Reproduce on real data | `make reproduce-10k` | 40 to 90 min, depending on the computer (39 min measured) | Builds the 10.56 km grid from the open sources, runs the model and prints `OK` or `DIFFERS` against the reported run (same input and output SHA-256) |
 | 3. Full run of the authors | `make full` | about 6.5 h | Both grids, the repeat run at 5.28 km and the three acceptance checks |
 
 Level 2 is the check we ask of a reviewer. The 5.28 km run (level 3) shows that the same chain scales to 307,000
@@ -84,7 +84,7 @@ make grid-10k       # or one at a time: data/br_10km.tif (~1 min)
 make grid-5k        # data/br_5km.tif (~3 min, peak ~1 GB RAM)
 make run-10k        # grid + model at 10.56 km only (runs/br_10km)
 make run-5k         # grid + model at 5.28 km only (runs/br_5km)
-make reproduce-10k  # the reviewer's path: 10.56 km grid and model (about 40 min), compared with the reported run
+make reproduce-10k  # the reviewer's path: 10.56 km grid and model (40 to 90 min), compared with the reported run
 make check-reported # audit of the reported runs against acceptance.toml from their metrics (seconds)
 make full           # grids + model runs + checks + report (network; the 5.28 km model run is the heavy step)
 make test lint
@@ -168,6 +168,7 @@ wsl --install -d Ubuntu-24.04     # PowerShell as administrator; restart when as
 # then, in the Ubuntu terminal:
 sudo apt update && sudo apt install -y make git python3 python3-pip python3-venv
 git clone https://github.com/LambdaGeo/open-lucc-workflow && cd open-lucc-workflow
+git checkout v1.2.0   # the version described in the note
 make env && make small
 ```
 For `make full` give WSL2 enough memory (the 5.28 km model run is the heavy step): create
@@ -181,7 +182,7 @@ checkout on Windows does not change the line endings, and with them the SHA-256,
 Level 2 (`make reproduce-10k`) was run on five computers. On four of them, all x86-64 (Linux and Windows with
 WSL2), the SHA-256 of the input and output rasters are those of the reported run and the command prints
 `OK ... identical`. The fifth was a Mac with an Apple M3 processor (arm64, macOS 26.5.1, Python 3.13.5), run by
-a researcher outside the authors. All four acceptance criteria passed there, and the iteration counts of the 14
+a researcher outside the authors. All three acceptance criteria passed there, and the iteration counts of the 14
 allocations, the largest error of each year and the final area of the seven classes were equal to those of the
 reported run, but the command printed `DIFFERS`, because the checksums of the two GeoTIFF files differ. A
 cell-by-cell comparison with a run on Linux showed that:

@@ -2,14 +2,14 @@
 #
 #   make env            create .venv with every library in the version of the reported run (requirements.lock)
 #   make env-latest     the same, with the current versions of the secondary libraries
-#   make small          offline smoke test on a synthetic input raster (minutes; what CI runs)
+#   make small          offline smoke test on a synthetic input raster (~20 s; what CI runs)
 #   make grids          build both cell-space grids from open data (no model run)
 #   make grid-10k       build only the 10.56 km grid (~77 k cells; ~1 min)
 #   make grid-5k        build only the 5.28 km grid (~307 k cells; ~3 min, peak ~1 GB RAM)
-#   make run-10k        grid + model on the 10.56 km grid only (~30 min); writes runs/br_10km
+#   make run-10k        grid + model on the 10.56 km grid only (40 to 90 min); writes runs/br_10km
 #   make run-5k         grid + model on the 5.28 km grid only (~2.5 h); writes runs/br_5km
-#   make full           Brazil, from open data (needs network; the model run at 5.28 km is the heavy step, memory not yet measured)
-#   make reproduce-10k  the reviewer's path: grid + model at 10.56 km (~40 min), then compare with the reported run
+#   make full           Brazil, from open data (needs network; the model run at 5.28 km is the heavy step: 133 to 173 min and 0.8 to 1.05 GB at the highest, as recorded in reported/)
+#   make reproduce-10k  the reviewer's path: grid + model at 10.56 km (40 to 90 min), then compare with the reported run
 #   make check-reported audit the reported runs against acceptance.toml from their recorded metrics (seconds, no model run)
 #   make verify         verify the experiment records of every run (hashes, versions)
 #   make report         write results/table4.md from runs/*/metrics.json

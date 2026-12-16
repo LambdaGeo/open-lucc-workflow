@@ -1,4 +1,4 @@
-# Input layers of the workflow: the 16 files that feed the verification model's input raster.
+# Input layers of the workflow: the 17 files that feed the verification model's input raster.
 #
 # Only what the derivations use is declared (derivations.template.toml). Layers of the earlier
 # catalogue that no derivation reads (airports, waterways, industries, states and municipalities,
