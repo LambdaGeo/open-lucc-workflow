@@ -43,12 +43,16 @@ build peaks near 1 GB (`reported/v1.1.0/grid5k.time.log`), and the whole `make f
 
 ## Runs in the container (v1.2.0)
 The complete run (`make docker-full`) was repeated in the container (`open-lucc-workflow:1.2.0`) on an x86-64 server of
-GitHub Actions (Intel Xeon 6975P-C, 4 virtual CPUs, Python 3.12.3), with the sources downloaded from the declared addresses.
-The input and output SHA-256 of both grids and the iterations of every year were identical to those of the reported run
-(`full.compare.txt`). The model took 1,576.6 s at 10.56 km (398 MB) and 8,007.3 s at 5.28 km (801 MB), and the repeat run
-at 5.28 km took 7,930.1 s with the same output bytes. Acceptance: demand met (largest error 999.75 km2), repeat identical,
-area per class against the coarser grid 0.0021 of the mapped area. The record is in
-`reported/container-github-amd64-full/`.
+GitHub Actions (Intel Xeon 6973P-C, 4 virtual CPUs, Python 3.12.3), with the sources downloaded from the declared addresses,
+including the archive of the input layers. The workflow run took 5 h 2 min in total. The input and output SHA-256 of both
+grids and the iterations of every year were identical to those of the reported run (`full.compare.txt`). The model took
+1,552.9 s at 10.56 km (400 MB) and 8,040.5 s at 5.28 km (797 MB), and the repeat run at 5.28 km took 8,058.6 s (798 MB) with
+the same output bytes. Acceptance: demand met (largest error 999.75 km2), repeat identical, area per class against the
+coarser grid 0.0021 of the mapped area. The record is in `reported/container-github-amd64-full/`.
+
+A first complete run in the container, from version 1.1.0 and with CNUC, FUNAI and INCRA taken from the `data-preview` release
+(4 h 59 min; model 1,576.6 s and 8,007.3 s, repeat 7,930.1 s; same checksums), was replaced by this one. Its record is in the
+history of the branch `revision/v1.2.0`.
 
 Earlier container runs: the 10.56 km run on GitHub Actions in `reported/container-github-amd64/` (1,614.1 s, 397.5 MB, identical)
 and the one on the desktop of the first author in `reported/container-amd64/`.

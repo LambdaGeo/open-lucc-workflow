@@ -2,7 +2,7 @@
 #
 #   make env            create .venv with every library in the version of the reported run (requirements.lock)
 #   make env-latest     the same, with the current versions of the secondary libraries
-#   make small          offline smoke test on a synthetic input raster (~20 s; what CI runs)
+#   make small          offline smoke test on a synthetic input raster (~15 s; what CI runs)
 #   make grids          build both cell-space grids from open data (no model run)
 #   make grid-10k       build only the 10.56 km grid (~77 k cells; ~1 min)
 #   make grid-5k        build only the 5.28 km grid (~307 k cells; ~3 min, peak ~1 GB RAM)
