@@ -1,0 +1,402 @@
+{
+  "experiment_id": "42a7c71c704146e199b83ea834fc5fd9",
+  "created_at": "2026-12-17T02:35:30.725706Z",
+  "model_name": "lucc_continuous_saturation",
+  "model_commit": "disslucc==0.5.0",
+  "code_version": "0.6.6",
+  "resolved_spec": {
+    "model": {
+      "executor_module": "disslucc.executors",
+      "name": "lucc_continuous_saturation",
+      "class": "lucc_continuous_saturation",
+      "description": "Verification model on the Brazil input raster (declared parameters)",
+      "package": "disslucc==0.5.0",
+      "dissmodel": ">=0.6.4,<0.7.0",
+      "land_use_types": [
+        "forest_vegetation",
+        "country_vegetation",
+        "pasture_management",
+        "agricultural",
+        "mosaic_of_occupations",
+        "forestry",
+        "others"
+      ],
+      "land_use_no_data": "others",
+      "complementar_lu": "forest_vegetation",
+      "attr_protection": "c_ucspas",
+      "saturation_indicator": "saturation",
+      "max_iteration": 3000,
+      "potential_data": [
+        {
+          "lu": "forest_vegetation",
+          "const": -0.0077678648,
+          "ro": 0.9,
+          "betas": {
+            "e_connport": 4.5993746e-8,
+            "e_uroads": 2.4166262e-7,
+            "c_ucspas": 0.08266664
+          }
+        },
+        {
+          "lu": "country_vegetation",
+          "const": -0.0037349068,
+          "ro": 0.9,
+          "betas": {
+            "e_connport": 2.2996873e-8,
+            "e_uroads": 1.2083131e-7,
+            "c_ucspas": 0.055111094
+          }
+        },
+        {
+          "lu": "pasture_management",
+          "const": 0.052883405,
+          "ro": 0.9,
+          "betas": {
+            "e_uroads": -2.4166262e-7,
+            "e_connport": -3.449531e-8,
+            "c_ucspas": -0.08266664
+          }
+        },
+        {
+          "lu": "agricultural",
+          "const": 0.048596541,
+          "ro": 0.9,
+          "betas": {
+            "e_railway": -5.5527532e-8,
+            "e_connport": -3.449531e-8,
+            "c_ucspas": -0.08266664
+          }
+        },
+        {
+          "lu": "mosaic_of_occupations",
+          "const": 0.045618142,
+          "ro": 0.9,
+          "betas": {
+            "e_cities": -3.4725385e-7,
+            "c_nusett": 0.15371243,
+            "e_proads": -9.0227999e-8,
+            "c_ucspas": -0.055111094
+          }
+        },
+        {
+          "lu": "forestry",
+          "const": 0.021159925,
+          "ro": 0.9,
+          "betas": {
+            "e_connport": -2.2996873e-8,
+            "c_ucspas": -0.055111094
+          }
+        },
+        {
+          "lu": "others",
+          "const": 0.0,
+          "ro": 0.0
+        }
+      ],
+      "allocation_data": [
+        {
+          "lu": "forest_vegetation",
+          "static": 0,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.05,
+          "max_change": 1.0,
+          "change_limiar_value": 1.0,
+          "max_change_above_limiar": 0.0
+        },
+        {
+          "lu": "country_vegetation",
+          "static": 1,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.05,
+          "max_change": 1.0,
+          "change_limiar_value": 1.0,
+          "max_change_above_limiar": 0.0
+        },
+        {
+          "lu": "pasture_management",
+          "static": -1,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.05,
+          "max_change": 1.0,
+          "change_limiar_value": 0.95,
+          "max_change_above_limiar": 0.5
+        },
+        {
+          "lu": "agricultural",
+          "static": -1,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.05,
+          "max_change": 1.0,
+          "change_limiar_value": 0.95,
+          "max_change_above_limiar": 0.5
+        },
+        {
+          "lu": "mosaic_of_occupations",
+          "static": -1,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.05,
+          "max_change": 1.0,
+          "change_limiar_value": 0.95,
+          "max_change_above_limiar": 0.5
+        },
+        {
+          "lu": "forestry",
+          "static": -1,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.05,
+          "max_change": 1.0,
+          "change_limiar_value": 0.95,
+          "max_change_above_limiar": 0.5
+        },
+        {
+          "lu": "others",
+          "static": 1,
+          "min_value": 0.0,
+          "max_value": 1.0,
+          "min_change": 0.0,
+          "max_change": 1.0,
+          "change_limiar_value": 1.0,
+          "max_change_above_limiar": 0.0
+        }
+      ]
+    }
+  },
+  "source": {
+    "type": "local",
+    "uri": "data/br_10km.tif",
+    "collection": "",
+    "version": "",
+    "checksum": "6cf3e5224c1849f31f069a535e659417817e73e9390dd8b7aca36bc424aa0ab0"
+  },
+  "input_format": "auto",
+  "column_map": {},
+  "band_map": {},
+  "parameters": {
+    "land_use_types": [
+      "forest_vegetation",
+      "country_vegetation",
+      "pasture_management",
+      "agricultural",
+      "mosaic_of_occupations",
+      "forestry",
+      "others"
+    ],
+    "land_use_no_data": "others",
+    "complementar_lu": "forest_vegetation",
+    "attr_protection": "c_ucspas",
+    "saturation_indicator": "saturation",
+    "max_iteration": 3000,
+    "potential_data": [
+      {
+        "lu": "forest_vegetation",
+        "const": -0.0077678648,
+        "ro": 0.9,
+        "betas": {
+          "e_connport": 4.5993746e-8,
+          "e_uroads": 2.4166262e-7,
+          "c_ucspas": 0.08266664
+        }
+      },
+      {
+        "lu": "country_vegetation",
+        "const": -0.0037349068,
+        "ro": 0.9,
+        "betas": {
+          "e_connport": 2.2996873e-8,
+          "e_uroads": 1.2083131e-7,
+          "c_ucspas": 0.055111094
+        }
+      },
+      {
+        "lu": "pasture_management",
+        "const": 0.052883405,
+        "ro": 0.9,
+        "betas": {
+          "e_uroads": -2.4166262e-7,
+          "e_connport": -3.449531e-8,
+          "c_ucspas": -0.08266664
+        }
+      },
+      {
+        "lu": "agricultural",
+        "const": 0.048596541,
+        "ro": 0.9,
+        "betas": {
+          "e_railway": -5.5527532e-8,
+          "e_connport": -3.449531e-8,
+          "c_ucspas": -0.08266664
+        }
+      },
+      {
+        "lu": "mosaic_of_occupations",
+        "const": 0.045618142,
+        "ro": 0.9,
+        "betas": {
+          "e_cities": -3.4725385e-7,
+          "c_nusett": 0.15371243,
+          "e_proads": -9.0227999e-8,
+          "c_ucspas": -0.055111094
+        }
+      },
+      {
+        "lu": "forestry",
+        "const": 0.021159925,
+        "ro": 0.9,
+        "betas": {
+          "e_connport": -2.2996873e-8,
+          "c_ucspas": -0.055111094
+        }
+      },
+      {
+        "lu": "others",
+        "const": 0.0,
+        "ro": 0.0
+      }
+    ],
+    "allocation_data": [
+      {
+        "lu": "forest_vegetation",
+        "static": 0,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.05,
+        "max_change": 1.0,
+        "change_limiar_value": 1.0,
+        "max_change_above_limiar": 0.0
+      },
+      {
+        "lu": "country_vegetation",
+        "static": 1,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.05,
+        "max_change": 1.0,
+        "change_limiar_value": 1.0,
+        "max_change_above_limiar": 0.0
+      },
+      {
+        "lu": "pasture_management",
+        "static": -1,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.05,
+        "max_change": 1.0,
+        "change_limiar_value": 0.95,
+        "max_change_above_limiar": 0.5
+      },
+      {
+        "lu": "agricultural",
+        "static": -1,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.05,
+        "max_change": 1.0,
+        "change_limiar_value": 0.95,
+        "max_change_above_limiar": 0.5
+      },
+      {
+        "lu": "mosaic_of_occupations",
+        "static": -1,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.05,
+        "max_change": 1.0,
+        "change_limiar_value": 0.95,
+        "max_change_above_limiar": 0.5
+      },
+      {
+        "lu": "forestry",
+        "static": -1,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.05,
+        "max_change": 1.0,
+        "change_limiar_value": 0.95,
+        "max_change_above_limiar": 0.5
+      },
+      {
+        "lu": "others",
+        "static": 1,
+        "min_value": 0.0,
+        "max_value": 1.0,
+        "min_change": 0.0,
+        "max_change": 1.0,
+        "change_limiar_value": 1.0,
+        "max_change_above_limiar": 0.0
+      }
+    ],
+    "demand_csv": "/work/runs/br_10km/demand.csv",
+    "cell_area": 111.5136,
+    "n_steps": 15,
+    "max_difference": 1000.0
+  },
+  "period": null,
+  "output_path": "/work/runs/br_10km/lucc_42a7c71c.tif",
+  "artifacts": {
+    "output": "f060cc08686e5cb7c2f265205d8e2f629aee8f9f6a9b8a06073ead3e3a926224",
+    "profiling": "213f9537f9f182899cc1869a99e65b9fcbcb5f6e917db073654f40b688f2e4e5"
+  },
+  "metrics": {
+    "final_forest_vegetation_area": 3616338.711953431,
+    "final_country_vegetation_area": 2085785.7001702972,
+    "final_pasture_management_area": 674399.9478717003,
+    "final_agricultural_area": 430938.3826640909,
+    "final_mosaic_of_occupations_area": 1396839.7648679137,
+    "final_forestry_area": 66170.55296916897,
+    "final_others_area": 342614.3763033974,
+    "seconds": 1548.859582641,
+    "iterations_per_step": [
+      0,
+      484,
+      626,
+      733,
+      828,
+      891,
+      909,
+      930,
+      928,
+      932,
+      1050,
+      1072,
+      1106,
+      1144,
+      1193
+    ],
+    "max_error_per_step": [
+      0.04860399989411235,
+      997.6066754120402,
+      999.2657263246365,
+      998.279121811036,
+      996.7717354297638,
+      991.0681666410528,
+      999.233242220711,
+      996.7379013090394,
+      975.5475848419592,
+      999.7602201374248,
+      995.854085277766,
+      998.165876314044,
+      993.0928993453272,
+      998.6150231710635,
+      980.9926647804677
+    ],
+    "time_validate_sec": 0.0,
+    "time_load_sec": 0.051,
+    "time_run_sec": 1548.869,
+    "time_save_sec": 0.095,
+    "time_total_sec": 1549.015
+  },
+  "status": "completed",
+  "logs": [
+    "Loaded raster: shape=(450, 520), 16 bands",
+    "Ran 15 steps (1548.9 s); iterations per step: [0, 484, 626, 733, 828, 891, 909, 930, 928, 932, 1050, 1072, 1106, 1144, 1193]",
+    "Final areas: {'forest_vegetation': 3616338.711953431, 'country_vegetation': 2085785.7001702972, 'pasture_management': 674399.9478717003, 'agricultural': 430938.3826640909, 'mosaic_of_occupations': 1396839.7648679137, 'forestry': 66170.55296916897, 'others': 342614.3763033974}",
+    "Saved to /work/runs/br_10km/lucc_42a7c71c.tif",
+    "Saved profiling artifact → /work/runs/br_10km/profiling_42a7c71c.md"
+  ]
+}

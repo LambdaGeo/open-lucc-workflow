@@ -1,0 +1,2 @@
+OK  br_5km: identical to the reported run (input and output SHA-256, iterations)
+OK  br_10km: identical to the reported run (input and output SHA-256, iterations)

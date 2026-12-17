@@ -1,9 +1,21 @@
 # The 10.56 km run inside the container, on clean x86-64 and ARM machines. Started by hand (Actions > container > Run
 # workflow). On ARM the comparison may end with DIFFERS (see "Platforms" in the README); the files are kept either way.
+# With run = full, the complete run (both grids, the repeated run and the acceptance criteria) is made on x86-64 only.
+# With run = latest, the 10.56 km run is made without the container, with the pinned environment of the reported run and
+# only DisSCube, DisSLUCC and DisSModel replaced by their newest versions (the versions are printed and kept).
+# A job is stopped after 6 hours, so the run is stopped before that and the files written until then are kept.
 name: container
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Run to make in the container
+        type: choice
+        options: [reproduce-10k, full, latest]
+        default: reproduce-10k
 jobs:
   reproduce-10k:
+    if: inputs.run == 'reproduce-10k'
     strategy:
       fail-fast: false
       matrix:
@@ -28,3 +40,148 @@ jobs:
             container-output/runs/
             container-output/results/
             container-output/data/br_10km.tif
+
+  # The servers of the providers are sometimes slow or refuse a request. The downloads are repeated here, and the files
+  # already downloaded are kept for the next attempt. Every file is checked by SHA-256.
+  data:
+    if: inputs.run == 'full'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-
+      - run: make docker-build PLATFORM=linux/amd64
+      - name: Downloads
+        timeout-minutes: 90
+        run: |
+          for i in $(seq 1 20); do
+            if make docker-fetch PLATFORM=linux/amd64; then exit 0; fi
+            echo "attempt $i failed, next one in 2 minutes"
+            sleep 120
+          done
+          exit 1
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+  full:
+    needs: data
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-
+          fail-on-cache-miss: true
+      - run: make docker-build PLATFORM=linux/amd64
+      - name: Complete run
+        timeout-minutes: 340
+        run: |
+          set -o pipefail
+          lscpu | tee full.machine.txt
+          make docker-full PLATFORM=linux/amd64 2>&1 | tee full.txt
+      - name: Comparison with the reported run
+        if: always() && hashFiles('container-output/runs/*/metrics.json') != ''
+        run: |
+          set -o pipefail
+          for g in br_5km br_10km; do
+            python3 scripts/check_expected.py --label $g --run container-output/runs/$g --reported reported/v1.1.0 || true
+          done 2>&1 | tee full.compare.txt
+          test "$(grep -c '^OK .*identical' full.compare.txt)" = 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: container-full-amd64
+          path: |
+            full*.txt
+            container-output/runs/
+            container-output/results/
+            container-output/data/br_*.tif
+
+  # Same code, same pinned libraries (requirements.lock) and same sources as the reported run. Only the three packages
+  # of the workflow are replaced by the newest versions on PyPI. The Python of the runner is the one of Ubuntu 24.04.
+  latest:
+    if: inputs.run == 'latest'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      XDG_CACHE_HOME: ${{ github.workspace }}/container-output/cache
+    steps:
+      - uses: actions/checkout@v4
+      # The server of one provider (ANA) sometimes refuses the downloads from the servers of GitHub (error 403). The
+      # files kept by an earlier run are reused, and every file is checked by SHA-256 before it is used.
+      - uses: actions/cache/restore@v4
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-latest-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-
+      - name: Environment of the reported run
+        run: |
+          python3 --version
+          python3 -m venv .venv
+          .venv/bin/pip install --no-deps -r requirements.lock
+          .venv/bin/pip check
+          .venv/bin/pip freeze --exclude-editable > env_before.txt
+      - name: Newest versions of the three packages
+        run: |
+          .venv/bin/pip install --no-deps --upgrade disscube disslucc dissmodel
+          .venv/bin/pip check
+          .venv/bin/pip freeze --exclude-editable > env_after.txt
+          diff env_before.txt env_after.txt | tee env_diff.txt || true
+          .venv/bin/python -c "import importlib.metadata as m; print({p: m.version(p) for p in ('disscube', 'disslucc', 'dissmodel')})" | tee versions.txt
+          # verify_record.py compares the installed versions with the pins of requirements.txt. In this run the pins of
+          # the three packages are set to the versions installed here, in this clean checkout only. The change is kept.
+          .venv/bin/python - <<'PY'
+          import importlib.metadata as m, pathlib, re
+          p = pathlib.Path("requirements.txt")
+          t = p.read_text()
+          for n in ("disscube", "disslucc", "dissmodel"):
+              t = re.sub(rf"(?m)^{n}==\S+", f"{n}=={m.version(n)}", t)
+          p.write_text(t)
+          PY
+          git diff requirements.txt | tee requirements_new.diff
+          lscpu | tee latest.machine.txt
+      - name: Synthetic run
+        run: make small
+      - name: Downloads
+        timeout-minutes: 60
+        run: |
+          for i in $(seq 1 10); do
+            if .venv/bin/disscube fetch pipeline/grid/sources.toml; then exit 0; fi
+            echo "attempt $i failed, next one in 2 minutes"
+            sleep 120
+          done
+          exit 1
+      - name: 10.56 km run and comparison with the reported run
+        run: |
+          set -o pipefail
+          make reproduce-10k 2>&1 | tee latest.txt
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: container-output/cache
+          key: sources-${{ hashFiles('pipeline/grid/sources.toml') }}-latest-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: latest-packages-amd64
+          path: |
+            latest*.txt
+            versions.txt
+            env_*.txt
+            requirements_new.diff
+            runs/br_10km/metrics.json
+            runs/br_10km/*.record.json
+            runs/br_10km/*.md
+            runs/br_10km/executor.log
+            results/
+            data/br_10km.tif

@@ -1,0 +1,48 @@
+{
+  "acceptance_frozen": true,
+  "all_ok": true,
+  "area_vs_coarser": {
+    "max_class_area_diff_fraction": 0.00209182464554088,
+    "ok": true,
+    "per_class": {
+      "agricultural": 0.0001646544128162826,
+      "country_vegetation": 0.0005843940382285477,
+      "forest_vegetation": 0.00209182464554088,
+      "forestry": 2.4334499836985828e-05,
+      "mosaic_of_occupations": 0.0004916604066571594,
+      "others": 0.0014344289192541849,
+      "pasture_management": 0.00019538249565894016
+    },
+    "tolerance": 0.005
+  },
+  "demand_met": {
+    "iterations_per_step": [
+      0,
+      593,
+      919,
+      913,
+      959,
+      993,
+      1013,
+      1035,
+      1085,
+      1128,
+      1219,
+      1156,
+      1193,
+      1194,
+      1276
+    ],
+    "max_error_km2": 999.7489366000518,
+    "max_iterations": 1276,
+    "ok": true,
+    "tolerance_km2": 1000.0,
+    "worst_final_class_error_km2": 989.8940607062541
+  },
+  "repeat_identical": {
+    "bytes_identical": true,
+    "max_abs_diff": 0.0,
+    "ok": true,
+    "tolerance": 0.0
+  }
+}

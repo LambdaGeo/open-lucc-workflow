@@ -1,0 +1,8 @@
+12,14c12,14
+< disscube==0.6.0
+< disslucc==0.5.0
+< dissmodel==0.6.6
+---
+> disscube==0.6.1
+> disslucc==0.6.0
+> dissmodel==0.7.0

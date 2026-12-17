@@ -1,0 +1,1 @@
+{'disscube': '0.6.1', 'disslucc': '0.6.0', 'dissmodel': '0.7.0'}

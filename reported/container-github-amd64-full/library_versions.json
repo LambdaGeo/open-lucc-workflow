@@ -1,0 +1,81 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+  "numpy": "2.5.4",
+  "rasterio": {
+    "version": "1.5.2",
+    "gdal": "3.12.2",
+    "geos": "3.14.1",
+    "proj": "9.8.1"
+  },
+  "pyogrio": {
+    "version": "0.13.0",
+    "gdal": "3.12.4"
+  },
+  "shapely": {
+    "version": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "pyproj": {
+    "version": "3.8.0",
+    "proj": "9.8.1"
+  },
+  "bundled": {
+    "rasterio": [
+      "libLerc-17aa7e54.so.4",
+      "libaec-20f18167.so.0.1.7",
+      "libblosc-2bdcfb88.so.1.21.6",
+      "libcrypto-3e935f69.so.3",
+      "libcurl-1b090cdb.so.4.8.0",
+      "libdeflate-61867c2b.so.0",
+      "libgdal-61394b7a.so.38.3.12.2",
+      "libgeos-3ec8fbdb.so.3.14.1",
+      "libgeos_c-0be36666.so.1.20.5",
+      "libgif-27d51287.so.7.2.0",
+      "libhdf5-307ef779.so.320.2.0",
+      "libhdf5_hl-1f0804b7.so.320.0.3",
+      "libjpeg-845ffad7.so.8.3.2",
+      "libjson-c-11896cf8.so.5.4.0",
+      "liblzma-0493143e.so.5.8.3",
+      "libnetcdf-120a7e99.so.22",
+      "libnghttp2-3f1aa529.so.14.29.4",
+      "libopenjp2-41d0985a.so.2.5.4",
+      "libpcre2-8-f7de90d5.so.0.15.0",
+      "libpng16-7033bb8d.so.16.58.0",
+      "libproj-00dfde79.so.25.9.8.1",
+      "libsharpyuv-83be2868.so.0.1.2",
+      "libsqlite3-92e655b6.so.3.53.1",
+      "libssl-2559e99e.so.3",
+      "libsz-9fbed1a9.so.2.0.1",
+      "libtiff-cb5bec6f.so.6.2.0",
+      "libwebp-4aaa3d40.so.7.2.0",
+      "libzstd-9a32f660.so.1.5.7"
+    ],
+    "pyogrio": [
+      "libgdal-253d08a6.so.38.3.12.4"
+    ],
+    "shapely": [
+      "libgeos-d1e818bb.so.3.14.1",
+      "libgeos_c-ac38a227.so.1.20.5"
+    ],
+    "pyproj": [
+      "libcurl-27c1359b.so.4.8.0",
+      "libnghttp2-d2324274.so.14.29.5",
+      "libproj-bde9a34c.so.25.9.8.1",
+      "libsqlite3-59ea7a87.so.3.53.4",
+      "libtiff-7452557f.so.6.3.0"
+    ],
+    "numpy": [
+      "libgfortran-83c28eba-468e71e5.so.5.0.0",
+      "libquadmath-2284e583-a9307bba.so.0.0.0",
+      "libscipy_openblas64_-f48b354e.so"
+    ],
+    "scipy": [
+      "libgfortran-040039e1-0352e75f.so.5.0.0",
+      "libgfortran-83c28eba.so.5.0.0",
+      "libquadmath-2284e583.so.0.0.0",
+      "libquadmath-96973f99-934c22de.so.0.0.0",
+      "libscipy_openblas-5f890258.so"
+    ]
+  }
+}

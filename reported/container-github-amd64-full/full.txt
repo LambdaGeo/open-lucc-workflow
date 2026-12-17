@@ -1,0 +1,492 @@
+docker run --rm --platform linux/amd64 --user $(id -u):$(id -g) -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/data:/work/data" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/build:/work/build" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/runs:/work/runs" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/results:/work/results" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/cache:/cache" --entrypoint python3 open-lucc-workflow:1.2.0 container/library_versions.py > "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/results/library_versions.json"
+{
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
+  "numpy": "2.5.4",
+  "rasterio": {
+    "version": "1.5.2",
+    "gdal": "3.12.2",
+    "geos": "3.14.1",
+    "proj": "9.8.1"
+  },
+  "pyogrio": {
+    "version": "0.13.0",
+    "gdal": "3.12.4"
+  },
+  "shapely": {
+    "version": "2.2.0",
+    "geos": "3.14.1"
+  },
+  "pyproj": {
+    "version": "3.8.0",
+    "proj": "9.8.1"
+  },
+  "bundled": {
+    "rasterio": [
+      "libLerc-17aa7e54.so.4",
+      "libaec-20f18167.so.0.1.7",
+      "libblosc-2bdcfb88.so.1.21.6",
+      "libcrypto-3e935f69.so.3",
+      "libcurl-1b090cdb.so.4.8.0",
+      "libdeflate-61867c2b.so.0",
+      "libgdal-61394b7a.so.38.3.12.2",
+      "libgeos-3ec8fbdb.so.3.14.1",
+      "libgeos_c-0be36666.so.1.20.5",
+      "libgif-27d51287.so.7.2.0",
+      "libhdf5-307ef779.so.320.2.0",
+      "libhdf5_hl-1f0804b7.so.320.0.3",
+      "libjpeg-845ffad7.so.8.3.2",
+      "libjson-c-11896cf8.so.5.4.0",
+      "liblzma-0493143e.so.5.8.3",
+      "libnetcdf-120a7e99.so.22",
+      "libnghttp2-3f1aa529.so.14.29.4",
+      "libopenjp2-41d0985a.so.2.5.4",
+      "libpcre2-8-f7de90d5.so.0.15.0",
+      "libpng16-7033bb8d.so.16.58.0",
+      "libproj-00dfde79.so.25.9.8.1",
+      "libsharpyuv-83be2868.so.0.1.2",
+      "libsqlite3-92e655b6.so.3.53.1",
+      "libssl-2559e99e.so.3",
+      "libsz-9fbed1a9.so.2.0.1",
+      "libtiff-cb5bec6f.so.6.2.0",
+      "libwebp-4aaa3d40.so.7.2.0",
+      "libzstd-9a32f660.so.1.5.7"
+    ],
+    "pyogrio": [
+      "libgdal-253d08a6.so.38.3.12.4"
+    ],
+    "shapely": [
+      "libgeos-d1e818bb.so.3.14.1",
+      "libgeos_c-ac38a227.so.1.20.5"
+    ],
+    "pyproj": [
+      "libcurl-27c1359b.so.4.8.0",
+      "libnghttp2-d2324274.so.14.29.5",
+      "libproj-bde9a34c.so.25.9.8.1",
+      "libsqlite3-59ea7a87.so.3.53.4",
+      "libtiff-7452557f.so.6.3.0"
+    ],
+    "numpy": [
+      "libgfortran-83c28eba-468e71e5.so.5.0.0",
+      "libquadmath-2284e583-a9307bba.so.0.0.0",
+      "libscipy_openblas64_-f48b354e.so"
+    ],
+    "scipy": [
+      "libgfortran-040039e1-0352e75f.so.5.0.0",
+      "libgfortran-83c28eba.so.5.0.0",
+      "libquadmath-2284e583.so.0.0.0",
+      "libquadmath-96973f99-934c22de.so.0.0.0",
+      "libscipy_openblas-5f890258.so"
+    ]
+  }
+}
+docker run --rm --platform linux/amd64 --user $(id -u):$(id -g) -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/data:/work/data" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/build:/work/build" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/runs:/work/runs" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/results:/work/results" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/cache:/cache" open-lucc-workflow:1.2.0 full
+python3 scripts/render_pipeline.py --name br_5km --out build/pipelines/br_5km.toml
+build/pipelines/br_5km.toml: grid br_5km (5280 m)
+disscube fetch pipeline/grid/sources.toml
+pipeline  : sources.toml  (sha256:d0d892596de4…)
+extent    : None (sources only)
+sources   : 28
+  - lc_forest_vegetation     file
+  - lc_country_vegetation    file
+  - lc_pasture_management    file
+  - lc_agricultural          file
+  - lc_mosaic_of_occupations file
+  - lc_forestry              file
+  - lc_others                file
+  - cnuc_pi                  file
+  - funai_ti                 file
+  - protected_areas          union
+  - settlements              file
+  - cities                   file
+  - railways                 file
+  - state_paved              file
+  - state_unpaved            file
+  - federal_paved            file
+  - federal_unpaved          file
+  - paved_roads              union
+  - unpaved_roads            union
+  - roads                    file
+  - roads_shx                file
+  - roads_dbf                file
+  - roads_prj                file
+  - ports                    file
+  - ports_shx                file
+  - ports_dbf                file
+  - ports_prj                file
+  - brazil_boundary          file
+variables : 0
+Fetching lc_forest_vegetation -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_country_vegetation -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_pasture_management -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_agricultural -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_mosaic_of_occupations -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_forestry -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_others -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching cnuc_pi -> shp_cnuc_2024_02.zip...
+Fetching funai_ti -> tis_poligonais.zip...
+Fetching settlements -> Assentamento_Brasil.zip...
+Fetching cities -> GEOFT_CIDADE_2016.zip...
+Fetching railways -> GEOFT_TRECHO_FERROVIARIO.zip...
+Fetching state_paved -> GEOFT_TRECHO_RODOVIARIO_ESTADUAL.zip...
+Fetching state_unpaved -> GEOFT_TRECHO_RODOVIARIO_ESTADUAL.zip...
+Fetching federal_paved -> Transporte_v2015.zip...
+Fetching federal_unpaved -> Transporte_v2015.zip...
+Fetching roads -> br_roads_5880.shp...
+Fetching roads_shx -> br_roads_5880.shx...
+Fetching roads_dbf -> br_roads_5880.dbf...
+Fetching roads_prj -> br_roads_5880.prj...
+Fetching ports -> br_ports_5880.shp...
+Fetching ports_shx -> br_ports_5880.shx...
+Fetching ports_dbf -> br_ports_5880.dbf...
+Fetching ports_prj -> br_ports_5880.prj...
+Fetching brazil_boundary -> BR_Pais_2025.zip...
+Fetch completed: 25 remote sources verified.
+disscube run pipeline/grid/sources.toml --workspace data/cube_br_5km
+pipeline  : sources.toml  (sha256:d0d892596de4…)
+extent    : None (sources only)
+sources   : 28
+  - lc_forest_vegetation     file
+  - lc_country_vegetation    file
+  - lc_pasture_management    file
+  - lc_agricultural          file
+  - lc_mosaic_of_occupations file
+  - lc_forestry              file
+  - lc_others                file
+  - cnuc_pi                  file
+  - funai_ti                 file
+  - protected_areas          union
+  - settlements              file
+  - cities                   file
+  - railways                 file
+  - state_paved              file
+  - state_unpaved            file
+  - federal_paved            file
+  - federal_unpaved          file
+  - paved_roads              union
+  - unpaved_roads            union
+  - roads                    file
+  - roads_shx                file
+  - roads_dbf                file
+  - roads_prj                file
+  - ports                    file
+  - ports_shx                file
+  - ports_dbf                file
+  - ports_prj                file
+  - brazil_boundary          file
+variables : 0
+workspace : data/cube_br_5km
+derived   : 0 products on None
+record    : data/cube_br_5km/run.json
+touch data/cube_br_5km/.cataloged
+disscube run build/pipelines/br_5km.toml --workspace data/cube_br_5km
+WARNING disscube.pipeline.aligner: repaired 1 invalid geometries before clipping
+WARNING disscube.pipeline.aligner: repaired 13 invalid geometries before clipping
+WARNING disscube.pipeline.aligner: repaired 2 invalid geometries before clipping
+pipeline  : br_5km.toml  (sha256:7faf60d1303d…)
+grid      : br_5km  5280 +proj=aea +lat_0=-12 +lon_0=-54 +lat_1=-2 +lat_2=-22 +x_0=5000000 +y_0=10000000 +ellps=GRS80 +units=m +no_defs
+sources   : 0
+from the workspace catalog: lc_forest_vegetation, lc_country_vegetation, lc_pasture_management, lc_agricultural, lc_mosaic_of_occupations, lc_forestry, lc_others, protected_areas, settlements, railways, cities, paved_roads, unpaved_roads, roads, brazil_boundary
+variables : 15
+  - forest_vegetation        mean <- lc_forest_vegetation
+  - country_vegetation       mean <- lc_country_vegetation
+  - pasture_management       mean <- lc_pasture_management
+  - agricultural             mean <- lc_agricultural
+  - mosaic_of_occupations    mean <- lc_mosaic_of_occupations
+  - forestry                 mean <- lc_forestry
+  - others                   mean <- lc_others
+  - c_ucspas                 area <- protected_areas
+  - c_nusett                 area <- settlements
+  - e_railway                distance {'crs': 'EPSG:5880'} <- railways
+  - e_cities                 distance {'crs': 'EPSG:5880'} <- cities
+  - e_proads                 distance {'crs': 'EPSG:5880'} <- paved_roads
+  - e_uroads                 distance {'crs': 'EPSG:5880'} <- unpaved_roads
+  - e_connport               network_cost {'targets': 'gpm/br_ports_5880.shp', 'cost_column': 'custo_ajus', 'outside': 2.0, 'entrance': 'vertex', 'crs': 'EPSG:5880'} <- roads
+  - mask                     area <- brazil_boundary
+workspace : data/cube_br_5km
+derived   : 15 products on br_5km
+record    : data/cube_br_5km/run.json
+mkdir -p data && disscube export build/pipelines/br_5km.toml --workspace data/cube_br_5km --output data/raw_br_5km.tif
+pipeline  : br_5km.toml  (sha256:7faf60d1303d…)
+grid      : br_5km  5280 +proj=aea +lat_0=-12 +lon_0=-54 +lat_1=-2 +lat_2=-22 +x_0=5000000 +y_0=10000000 +ellps=GRS80 +units=m +no_defs
+sources   : 0
+from the workspace catalog: lc_forest_vegetation, lc_country_vegetation, lc_pasture_management, lc_agricultural, lc_mosaic_of_occupations, lc_forestry, lc_others, protected_areas, settlements, railways, cities, paved_roads, unpaved_roads, roads, brazil_boundary
+variables : 15
+  - forest_vegetation        mean <- lc_forest_vegetation
+  - country_vegetation       mean <- lc_country_vegetation
+  - pasture_management       mean <- lc_pasture_management
+  - agricultural             mean <- lc_agricultural
+  - mosaic_of_occupations    mean <- lc_mosaic_of_occupations
+  - forestry                 mean <- lc_forestry
+  - others                   mean <- lc_others
+  - c_ucspas                 area <- protected_areas
+  - c_nusett                 area <- settlements
+  - e_railway                distance {'crs': 'EPSG:5880'} <- railways
+  - e_cities                 distance {'crs': 'EPSG:5880'} <- cities
+  - e_proads                 distance {'crs': 'EPSG:5880'} <- paved_roads
+  - e_uroads                 distance {'crs': 'EPSG:5880'} <- unpaved_roads
+  - e_connport               network_cost {'targets': 'gpm/br_ports_5880.shp', 'cost_column': 'custo_ajus', 'outside': 2.0, 'entrance': 'vertex', 'crs': 'EPSG:5880'} <- roads
+  - mask                     area <- brazil_boundary
+workspace : data/cube_br_5km
+exported  : 15 variables on br_5km
+output    : data/raw_br_5km.tif
+python3 scripts/complete_input.py data/raw_br_5km.tif data/br_5km.tif
+{
+  "source": "raw_br_5km.tif",
+  "cells_in_boundary_mask": 308029,
+  "cells_kept": 307419,
+  "cells_removed": 610,
+  "removed_share_of_boundary_cells": 0.001980333020592217,
+  "removed_area_km2": 17005.824,
+  "cells_with_no_land_use_at_all": 7,
+  "cells_with_all_land_uses_zero": 235,
+  "cells_below_min_coverage": 368,
+  "min_coverage": 0.5,
+  "cells_partly_covered_adjusted": 1260,
+  "partial_mode": "renormalize",
+  "area_added_by_adjustment_km2": 7260.577014808545,
+  "cells_with_some_land_use_missing": 0,
+  "cell_area_km2": 27.8784,
+  "output": "br_5km.tif",
+  "output_sha256": "2285bb15fb847234ebb0e32340af5ee26190a39fc361dfa57f5468ae485f1897"
+}
+cells missing by band: {'forest_vegetation': 7, 'country_vegetation': 7, 'pasture_management': 7, 'agricultural': 7, 'mosaic_of_occupations': 7, 'forestry': 7, 'others': 7}
+python3 scripts/check_input.py data/br_5km.tif
+data/br_5km.tif: 307,419 cells in the mask, cell area 27.878 km2, CRS EPSG:10857...
+python3 scripts/render_pipeline.py --name br_10km --out build/pipelines/br_10km.toml
+build/pipelines/br_10km.toml: grid br_10km (10560 m)
+disscube fetch pipeline/grid/sources.toml
+pipeline  : sources.toml  (sha256:d0d892596de4…)
+extent    : None (sources only)
+sources   : 28
+  - lc_forest_vegetation     file
+  - lc_country_vegetation    file
+  - lc_pasture_management    file
+  - lc_agricultural          file
+  - lc_mosaic_of_occupations file
+  - lc_forestry              file
+  - lc_others                file
+  - cnuc_pi                  file
+  - funai_ti                 file
+  - protected_areas          union
+  - settlements              file
+  - cities                   file
+  - railways                 file
+  - state_paved              file
+  - state_unpaved            file
+  - federal_paved            file
+  - federal_unpaved          file
+  - paved_roads              union
+  - unpaved_roads            union
+  - roads                    file
+  - roads_shx                file
+  - roads_dbf                file
+  - roads_prj                file
+  - ports                    file
+  - ports_shx                file
+  - ports_dbf                file
+  - ports_prj                file
+  - brazil_boundary          file
+variables : 0
+Fetching lc_forest_vegetation -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_country_vegetation -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_pasture_management -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_agricultural -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_mosaic_of_occupations -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_forestry -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching lc_others -> LUCCMEBR_land_cover_type_100km2_2000.nc...
+Fetching cnuc_pi -> shp_cnuc_2024_02.zip...
+Fetching funai_ti -> tis_poligonais.zip...
+Fetching settlements -> Assentamento_Brasil.zip...
+Fetching cities -> GEOFT_CIDADE_2016.zip...
+Fetching railways -> GEOFT_TRECHO_FERROVIARIO.zip...
+Fetching state_paved -> GEOFT_TRECHO_RODOVIARIO_ESTADUAL.zip...
+Fetching state_unpaved -> GEOFT_TRECHO_RODOVIARIO_ESTADUAL.zip...
+Fetching federal_paved -> Transporte_v2015.zip...
+Fetching federal_unpaved -> Transporte_v2015.zip...
+Fetching roads -> br_roads_5880.shp...
+Fetching roads_shx -> br_roads_5880.shx...
+Fetching roads_dbf -> br_roads_5880.dbf...
+Fetching roads_prj -> br_roads_5880.prj...
+Fetching ports -> br_ports_5880.shp...
+Fetching ports_shx -> br_ports_5880.shx...
+Fetching ports_dbf -> br_ports_5880.dbf...
+Fetching ports_prj -> br_ports_5880.prj...
+Fetching brazil_boundary -> BR_Pais_2025.zip...
+Fetch completed: 25 remote sources verified.
+disscube run pipeline/grid/sources.toml --workspace data/cube_br_10km
+pipeline  : sources.toml  (sha256:d0d892596de4…)
+extent    : None (sources only)
+sources   : 28
+  - lc_forest_vegetation     file
+  - lc_country_vegetation    file
+  - lc_pasture_management    file
+  - lc_agricultural          file
+  - lc_mosaic_of_occupations file
+  - lc_forestry              file
+  - lc_others                file
+  - cnuc_pi                  file
+  - funai_ti                 file
+  - protected_areas          union
+  - settlements              file
+  - cities                   file
+  - railways                 file
+  - state_paved              file
+  - state_unpaved            file
+  - federal_paved            file
+  - federal_unpaved          file
+  - paved_roads              union
+  - unpaved_roads            union
+  - roads                    file
+  - roads_shx                file
+  - roads_dbf                file
+  - roads_prj                file
+  - ports                    file
+  - ports_shx                file
+  - ports_dbf                file
+  - ports_prj                file
+  - brazil_boundary          file
+variables : 0
+workspace : data/cube_br_10km
+derived   : 0 products on None
+record    : data/cube_br_10km/run.json
+touch data/cube_br_10km/.cataloged
+disscube run build/pipelines/br_10km.toml --workspace data/cube_br_10km
+WARNING disscube.pipeline.aligner: repaired 1 invalid geometries before clipping
+WARNING disscube.pipeline.aligner: repaired 13 invalid geometries before clipping
+WARNING disscube.pipeline.aligner: repaired 2 invalid geometries before clipping
+pipeline  : br_10km.toml  (sha256:e0d8d9ec1cca…)
+grid      : br_10km  10560 +proj=aea +lat_0=-12 +lon_0=-54 +lat_1=-2 +lat_2=-22 +x_0=5000000 +y_0=10000000 +ellps=GRS80 +units=m +no_defs
+sources   : 0
+from the workspace catalog: lc_forest_vegetation, lc_country_vegetation, lc_pasture_management, lc_agricultural, lc_mosaic_of_occupations, lc_forestry, lc_others, protected_areas, settlements, railways, cities, paved_roads, unpaved_roads, roads, brazil_boundary
+variables : 15
+  - forest_vegetation        mean <- lc_forest_vegetation
+  - country_vegetation       mean <- lc_country_vegetation
+  - pasture_management       mean <- lc_pasture_management
+  - agricultural             mean <- lc_agricultural
+  - mosaic_of_occupations    mean <- lc_mosaic_of_occupations
+  - forestry                 mean <- lc_forestry
+  - others                   mean <- lc_others
+  - c_ucspas                 area <- protected_areas
+  - c_nusett                 area <- settlements
+  - e_railway                distance {'crs': 'EPSG:5880'} <- railways
+  - e_cities                 distance {'crs': 'EPSG:5880'} <- cities
+  - e_proads                 distance {'crs': 'EPSG:5880'} <- paved_roads
+  - e_uroads                 distance {'crs': 'EPSG:5880'} <- unpaved_roads
+  - e_connport               network_cost {'targets': 'gpm/br_ports_5880.shp', 'cost_column': 'custo_ajus', 'outside': 2.0, 'entrance': 'vertex', 'crs': 'EPSG:5880'} <- roads
+  - mask                     area <- brazil_boundary
+workspace : data/cube_br_10km
+derived   : 15 products on br_10km
+record    : data/cube_br_10km/run.json
+mkdir -p data && disscube export build/pipelines/br_10km.toml --workspace data/cube_br_10km --output data/raw_br_10km.tif
+pipeline  : br_10km.toml  (sha256:e0d8d9ec1cca…)
+grid      : br_10km  10560 +proj=aea +lat_0=-12 +lon_0=-54 +lat_1=-2 +lat_2=-22 +x_0=5000000 +y_0=10000000 +ellps=GRS80 +units=m +no_defs
+sources   : 0
+from the workspace catalog: lc_forest_vegetation, lc_country_vegetation, lc_pasture_management, lc_agricultural, lc_mosaic_of_occupations, lc_forestry, lc_others, protected_areas, settlements, railways, cities, paved_roads, unpaved_roads, roads, brazil_boundary
+variables : 15
+  - forest_vegetation        mean <- lc_forest_vegetation
+  - country_vegetation       mean <- lc_country_vegetation
+  - pasture_management       mean <- lc_pasture_management
+  - agricultural             mean <- lc_agricultural
+  - mosaic_of_occupations    mean <- lc_mosaic_of_occupations
+  - forestry                 mean <- lc_forestry
+  - others                   mean <- lc_others
+  - c_ucspas                 area <- protected_areas
+  - c_nusett                 area <- settlements
+  - e_railway                distance {'crs': 'EPSG:5880'} <- railways
+  - e_cities                 distance {'crs': 'EPSG:5880'} <- cities
+  - e_proads                 distance {'crs': 'EPSG:5880'} <- paved_roads
+  - e_uroads                 distance {'crs': 'EPSG:5880'} <- unpaved_roads
+  - e_connport               network_cost {'targets': 'gpm/br_ports_5880.shp', 'cost_column': 'custo_ajus', 'outside': 2.0, 'entrance': 'vertex', 'crs': 'EPSG:5880'} <- roads
+  - mask                     area <- brazil_boundary
+workspace : data/cube_br_10km
+exported  : 15 variables on br_10km
+output    : data/raw_br_10km.tif
+python3 scripts/complete_input.py data/raw_br_10km.tif data/br_10km.tif
+{
+  "source": "raw_br_10km.tif",
+  "cells_in_boundary_mask": 77612,
+  "cells_kept": 77238,
+  "cells_removed": 374,
+  "removed_share_of_boundary_cells": 0.004818842447044272,
+  "removed_area_km2": 41706.0864,
+  "cells_with_no_land_use_at_all": 5,
+  "cells_with_all_land_uses_zero": 54,
+  "cells_below_min_coverage": 315,
+  "min_coverage": 0.5,
+  "cells_partly_covered_adjusted": 1052,
+  "partial_mode": "renormalize",
+  "area_added_by_adjustment_km2": 23785.810814580167,
+  "cells_with_some_land_use_missing": 0,
+  "cell_area_km2": 111.5136,
+  "output": "br_10km.tif",
+  "output_sha256": "6cf3e5224c1849f31f069a535e659417817e73e9390dd8b7aca36bc424aa0ab0"
+}
+cells missing by band: {'forest_vegetation': 5, 'country_vegetation': 5, 'pasture_management': 5, 'agricultural': 5, 'mosaic_of_occupations': 5, 'forestry': 5, 'others': 5}
+python3 scripts/check_input.py data/br_10km.tif
+data/br_10km.tif: 77,238 cells in the mask, cell area 111.514 km2, CRS EPSG:10857...
+python3 scripts/run_experiment.py --input data/br_5km.tif   --label br_5km
+[progress] year 1 | 593 iterations | max error 999.6 km2 | 5.5 min (year) | 5.6 min total | 0.77 GB peak
+[progress] year 2 | 919 iterations | max error 999.2 km2 | 8.7 min (year) | 14.3 min total | 0.78 GB peak
+[progress] year 3 | 913 iterations | max error 997.4 km2 | 8.4 min (year) | 22.7 min total | 0.78 GB peak
+[progress] year 4 | 959 iterations | max error 995.5 km2 | 8.8 min (year) | 31.5 min total | 0.78 GB peak
+[progress] year 5 | 993 iterations | max error 995.5 km2 | 8.6 min (year) | 40.1 min total | 0.78 GB peak
+[progress] year 6 | 1013 iterations | max error 994.4 km2 | 8.8 min (year) | 48.8 min total | 0.78 GB peak
+[progress] year 7 | 1035 iterations | max error 996.2 km2 | 9.1 min (year) | 58.0 min total | 0.78 GB peak
+[progress] year 8 | 1085 iterations | max error 997.3 km2 | 9.7 min (year) | 67.7 min total | 0.78 GB peak
+[progress] year 9 | 1128 iterations | max error 986.8 km2 | 10.3 min (year) | 78.0 min total | 0.78 GB peak
+[progress] year 10 | 1219 iterations | max error 999.7 km2 | 11.1 min (year) | 89.1 min total | 0.78 GB peak
+[progress] year 11 | 1156 iterations | max error 995.4 km2 | 10.8 min (year) | 99.9 min total | 0.78 GB peak
+[progress] year 12 | 1193 iterations | max error 997.5 km2 | 11.2 min (year) | 111.1 min total | 0.78 GB peak
+[progress] year 13 | 1194 iterations | max error 996.6 km2 | 10.9 min (year) | 122.1 min total | 0.78 GB peak
+[progress] year 14 | 1276 iterations | max error 997.4 km2 | 11.9 min (year) | 133.9 min total | 0.78 GB peak
+br_5km: 307,419 cells, 8040.5 s, peak 796.9 MB, max iterations 1276
+python3 scripts/run_experiment.py --input data/br_5km.tif   --label br_5km_repeat
+[progress] year 1 | 593 iterations | max error 999.6 km2 | 5.6 min (year) | 5.6 min total | 0.77 GB peak
+[progress] year 2 | 919 iterations | max error 999.2 km2 | 8.8 min (year) | 14.4 min total | 0.78 GB peak
+[progress] year 3 | 913 iterations | max error 997.4 km2 | 8.5 min (year) | 22.9 min total | 0.78 GB peak
+[progress] year 4 | 959 iterations | max error 995.5 km2 | 8.8 min (year) | 31.7 min total | 0.78 GB peak
+[progress] year 5 | 993 iterations | max error 995.5 km2 | 8.8 min (year) | 40.5 min total | 0.78 GB peak
+[progress] year 6 | 1013 iterations | max error 994.4 km2 | 9.0 min (year) | 49.4 min total | 0.78 GB peak
+[progress] year 7 | 1035 iterations | max error 996.2 km2 | 9.2 min (year) | 58.7 min total | 0.78 GB peak
+[progress] year 8 | 1085 iterations | max error 997.3 km2 | 10.1 min (year) | 68.8 min total | 0.78 GB peak
+[progress] year 9 | 1128 iterations | max error 986.8 km2 | 10.2 min (year) | 79.0 min total | 0.78 GB peak
+[progress] year 10 | 1219 iterations | max error 999.7 km2 | 11.2 min (year) | 90.2 min total | 0.78 GB peak
+[progress] year 11 | 1156 iterations | max error 995.4 km2 | 10.5 min (year) | 100.7 min total | 0.78 GB peak
+[progress] year 12 | 1193 iterations | max error 997.5 km2 | 11.2 min (year) | 111.9 min total | 0.78 GB peak
+[progress] year 13 | 1194 iterations | max error 996.6 km2 | 10.7 min (year) | 122.6 min total | 0.78 GB peak
+[progress] year 14 | 1276 iterations | max error 997.4 km2 | 11.7 min (year) | 134.2 min total | 0.78 GB peak
+br_5km_repeat: 307,419 cells, 8058.6 s, peak 798.0 MB, max iterations 1276
+python3 scripts/run_experiment.py --input data/br_10km.tif --label br_10km
+[progress] year 1 | 484 iterations | max error 997.6 km2 | 1.0 min (year) | 1.0 min total | 0.39 GB peak
+[progress] year 2 | 626 iterations | max error 999.3 km2 | 1.3 min (year) | 2.4 min total | 0.39 GB peak
+[progress] year 3 | 733 iterations | max error 998.3 km2 | 1.6 min (year) | 3.9 min total | 0.39 GB peak
+[progress] year 4 | 828 iterations | max error 996.8 km2 | 1.7 min (year) | 5.6 min total | 0.39 GB peak
+[progress] year 5 | 891 iterations | max error 991.1 km2 | 1.7 min (year) | 7.4 min total | 0.39 GB peak
+[progress] year 6 | 909 iterations | max error 999.2 km2 | 1.7 min (year) | 9.1 min total | 0.39 GB peak
+[progress] year 7 | 930 iterations | max error 996.7 km2 | 1.8 min (year) | 10.9 min total | 0.39 GB peak
+[progress] year 8 | 928 iterations | max error 975.5 km2 | 1.8 min (year) | 12.7 min total | 0.39 GB peak
+[progress] year 9 | 932 iterations | max error 999.8 km2 | 1.8 min (year) | 14.5 min total | 0.39 GB peak
+[progress] year 10 | 1050 iterations | max error 995.9 km2 | 2.1 min (year) | 16.6 min total | 0.39 GB peak
+[progress] year 11 | 1072 iterations | max error 998.2 km2 | 2.3 min (year) | 18.8 min total | 0.39 GB peak
+[progress] year 12 | 1106 iterations | max error 993.1 km2 | 2.3 min (year) | 21.1 min total | 0.39 GB peak
+[progress] year 13 | 1144 iterations | max error 998.6 km2 | 2.3 min (year) | 23.4 min total | 0.39 GB peak
+[progress] year 14 | 1193 iterations | max error 981.0 km2 | 2.4 min (year) | 25.8 min total | 0.39 GB peak
+br_10km: 77,238 cells, 1552.9 s, peak 399.8 MB, max iterations 1193
+python3 scripts/check_run.py --require-frozen --run runs/br_5km --repeat runs/br_5km_repeat --coarse runs/br_10km
+PASS  demand_met         {'max_error_km2': 999.7489366000518, 'worst_final_class_error_km2': 989.8940607062541, 'tolerance_km2': 1000.0, 'max_iterations': 1276}
+PASS  repeat_identical   {'max_abs_diff': 0.0, 'bytes_identical': True, 'tolerance': 0.0}
+PASS  area_vs_coarser    {'max_class_area_diff_fraction': 0.00209182464554088, 'tolerance': 0.005}
+make verify report
+make[1]: Entering directory '/work'
+record verified
+record verified
+record verified
+python3 scripts/report.py
+| Grid | Cells | Demand met | Iterations per year | Repeat run identical | Area per class vs coarser grid | Time | Peak memory |
+|---|---:|---|---|---|---|---:|---:|
+| br_10km | 77,238 | n/a | 0 484 626 733 828 891 909 930 928 932 1050 1072 1106 1144 1193 | n/a | n/a | 1552.9 s | 400 MB |
+| br_5km | 307,419 | yes (max 999.75 km²) | 0 593 919 913 959 993 1013 1035 1085 1128 1219 1156 1193 1194 1276 | yes, bytes | 0.0021 of area | 8040.5 s | 797 MB |
+
+make[1]: Leaving directory '/work'
+rm data/cube_br_5km/.cataloged build/pipelines/br_5km.toml data/cube_br_10km/.cataloged build/pipelines/br_10km.toml

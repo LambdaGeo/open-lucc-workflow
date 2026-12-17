@@ -1,0 +1,16 @@
+diff --git a/requirements.txt b/requirements.txt
+index e52d0c0..cbb2c54 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,8 +1,8 @@
+ # Pinned: the versions the note reports (manuscript, section 3). The exact environment of the reported run
+ # (`pip freeze`, versions without hashes) is in reported/v1.1.0/requirements.lock; `make env` installs it from requirements.lock.
+-disscube==0.6.0
+-disslucc==0.5.0
+-dissmodel==0.6.6
++disscube==0.6.1
++disslucc==0.6.0
++dissmodel==0.7.0
+ # Libraries the scripts of this repository use directly
+ numpy>=1.26
+ rasterio>=1.3
