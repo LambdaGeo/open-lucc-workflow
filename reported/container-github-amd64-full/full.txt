@@ -1,7 +1,7 @@
 docker run --rm --platform linux/amd64 --user $(id -u):$(id -g) -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/data:/work/data" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/build:/work/build" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/runs:/work/runs" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/results:/work/results" -v "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/cache:/cache" --entrypoint python3 open-lucc-workflow:1.2.0 container/library_versions.py > "/home/runner/work/open-lucc-workflow/open-lucc-workflow/container-output/results/library_versions.json"
 {
   "python": "3.12.3",
-  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.36",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.36",
   "numpy": "2.5.4",
   "rasterio": {
     "version": "1.5.2",
@@ -84,7 +84,7 @@ docker run --rm --platform linux/amd64 --user $(id -u):$(id -g) -v "/home/runner
 python3 scripts/render_pipeline.py --name br_5km --out build/pipelines/br_5km.toml
 build/pipelines/br_5km.toml: grid br_5km (5280 m)
 disscube fetch pipeline/grid/sources.toml
-pipeline  : sources.toml  (sha256:cf8b12797b1d…)
+pipeline  : sources.toml  (sha256:d0d892596de4…)
 extent    : None (sources only)
 sources   : 28
   - lc_forest_vegetation     file
@@ -143,7 +143,7 @@ Fetching ports_prj -> br_ports_5880.prj...
 Fetching brazil_boundary -> BR_Pais_2025.zip...
 Fetch completed: 25 remote sources verified.
 disscube run pipeline/grid/sources.toml --workspace data/cube_br_5km
-pipeline  : sources.toml  (sha256:cf8b12797b1d…)
+pipeline  : sources.toml  (sha256:d0d892596de4…)
 extent    : None (sources only)
 sources   : 28
   - lc_forest_vegetation     file
@@ -256,7 +256,7 @@ data/br_5km.tif: 307,419 cells in the mask, cell area 27.878 km2, CRS EPSG:10857
 python3 scripts/render_pipeline.py --name br_10km --out build/pipelines/br_10km.toml
 build/pipelines/br_10km.toml: grid br_10km (10560 m)
 disscube fetch pipeline/grid/sources.toml
-pipeline  : sources.toml  (sha256:cf8b12797b1d…)
+pipeline  : sources.toml  (sha256:d0d892596de4…)
 extent    : None (sources only)
 sources   : 28
   - lc_forest_vegetation     file
@@ -315,7 +315,7 @@ Fetching ports_prj -> br_ports_5880.prj...
 Fetching brazil_boundary -> BR_Pais_2025.zip...
 Fetch completed: 25 remote sources verified.
 disscube run pipeline/grid/sources.toml --workspace data/cube_br_10km
-pipeline  : sources.toml  (sha256:cf8b12797b1d…)
+pipeline  : sources.toml  (sha256:d0d892596de4…)
 extent    : None (sources only)
 sources   : 28
   - lc_forest_vegetation     file
@@ -426,53 +426,53 @@ cells missing by band: {'forest_vegetation': 5, 'country_vegetation': 5, 'pastur
 python3 scripts/check_input.py data/br_10km.tif
 data/br_10km.tif: 77,238 cells in the mask, cell area 111.514 km2, CRS EPSG:10857...
 python3 scripts/run_experiment.py --input data/br_5km.tif   --label br_5km
-[progress] year 1 | 593 iterations | max error 999.6 km2 | 5.4 min (year) | 5.4 min total | 0.77 GB peak
-[progress] year 2 | 919 iterations | max error 999.2 km2 | 8.4 min (year) | 13.8 min total | 0.78 GB peak
-[progress] year 3 | 913 iterations | max error 997.4 km2 | 8.2 min (year) | 22.1 min total | 0.78 GB peak
-[progress] year 4 | 959 iterations | max error 995.5 km2 | 8.8 min (year) | 30.9 min total | 0.78 GB peak
-[progress] year 5 | 993 iterations | max error 995.5 km2 | 8.9 min (year) | 39.8 min total | 0.78 GB peak
-[progress] year 6 | 1013 iterations | max error 994.4 km2 | 9.0 min (year) | 48.8 min total | 0.78 GB peak
-[progress] year 7 | 1035 iterations | max error 996.2 km2 | 9.3 min (year) | 58.1 min total | 0.78 GB peak
-[progress] year 8 | 1085 iterations | max error 997.3 km2 | 9.9 min (year) | 68.0 min total | 0.78 GB peak
-[progress] year 9 | 1128 iterations | max error 986.8 km2 | 10.6 min (year) | 78.6 min total | 0.78 GB peak
-[progress] year 10 | 1219 iterations | max error 999.7 km2 | 11.2 min (year) | 89.8 min total | 0.78 GB peak
-[progress] year 11 | 1156 iterations | max error 995.4 km2 | 10.2 min (year) | 100.1 min total | 0.78 GB peak
-[progress] year 12 | 1193 iterations | max error 997.5 km2 | 10.8 min (year) | 110.9 min total | 0.78 GB peak
-[progress] year 13 | 1194 iterations | max error 996.6 km2 | 10.8 min (year) | 121.7 min total | 0.78 GB peak
-[progress] year 14 | 1276 iterations | max error 997.4 km2 | 11.6 min (year) | 133.4 min total | 0.78 GB peak
-br_5km: 307,419 cells, 8007.3 s, peak 801.2 MB, max iterations 1276
+[progress] year 1 | 593 iterations | max error 999.6 km2 | 5.5 min (year) | 5.6 min total | 0.77 GB peak
+[progress] year 2 | 919 iterations | max error 999.2 km2 | 8.7 min (year) | 14.3 min total | 0.78 GB peak
+[progress] year 3 | 913 iterations | max error 997.4 km2 | 8.4 min (year) | 22.7 min total | 0.78 GB peak
+[progress] year 4 | 959 iterations | max error 995.5 km2 | 8.8 min (year) | 31.5 min total | 0.78 GB peak
+[progress] year 5 | 993 iterations | max error 995.5 km2 | 8.6 min (year) | 40.1 min total | 0.78 GB peak
+[progress] year 6 | 1013 iterations | max error 994.4 km2 | 8.8 min (year) | 48.8 min total | 0.78 GB peak
+[progress] year 7 | 1035 iterations | max error 996.2 km2 | 9.1 min (year) | 58.0 min total | 0.78 GB peak
+[progress] year 8 | 1085 iterations | max error 997.3 km2 | 9.7 min (year) | 67.7 min total | 0.78 GB peak
+[progress] year 9 | 1128 iterations | max error 986.8 km2 | 10.3 min (year) | 78.0 min total | 0.78 GB peak
+[progress] year 10 | 1219 iterations | max error 999.7 km2 | 11.1 min (year) | 89.1 min total | 0.78 GB peak
+[progress] year 11 | 1156 iterations | max error 995.4 km2 | 10.8 min (year) | 99.9 min total | 0.78 GB peak
+[progress] year 12 | 1193 iterations | max error 997.5 km2 | 11.2 min (year) | 111.1 min total | 0.78 GB peak
+[progress] year 13 | 1194 iterations | max error 996.6 km2 | 10.9 min (year) | 122.1 min total | 0.78 GB peak
+[progress] year 14 | 1276 iterations | max error 997.4 km2 | 11.9 min (year) | 133.9 min total | 0.78 GB peak
+br_5km: 307,419 cells, 8040.5 s, peak 796.9 MB, max iterations 1276
 python3 scripts/run_experiment.py --input data/br_5km.tif   --label br_5km_repeat
-[progress] year 1 | 593 iterations | max error 999.6 km2 | 5.4 min (year) | 5.4 min total | 0.77 GB peak
-[progress] year 2 | 919 iterations | max error 999.2 km2 | 8.7 min (year) | 14.1 min total | 0.77 GB peak
-[progress] year 3 | 913 iterations | max error 997.4 km2 | 8.6 min (year) | 22.8 min total | 0.77 GB peak
-[progress] year 4 | 959 iterations | max error 995.5 km2 | 8.8 min (year) | 31.6 min total | 0.77 GB peak
-[progress] year 5 | 993 iterations | max error 995.5 km2 | 8.6 min (year) | 40.2 min total | 0.77 GB peak
-[progress] year 6 | 1013 iterations | max error 994.4 km2 | 8.8 min (year) | 49.0 min total | 0.77 GB peak
-[progress] year 7 | 1035 iterations | max error 996.2 km2 | 9.0 min (year) | 58.0 min total | 0.77 GB peak
-[progress] year 8 | 1085 iterations | max error 997.3 km2 | 9.8 min (year) | 67.7 min total | 0.77 GB peak
-[progress] year 9 | 1128 iterations | max error 986.8 km2 | 10.0 min (year) | 77.8 min total | 0.77 GB peak
-[progress] year 10 | 1219 iterations | max error 999.7 km2 | 10.7 min (year) | 88.5 min total | 0.77 GB peak
-[progress] year 11 | 1156 iterations | max error 995.4 km2 | 10.2 min (year) | 98.7 min total | 0.77 GB peak
-[progress] year 12 | 1193 iterations | max error 997.5 km2 | 10.7 min (year) | 109.4 min total | 0.77 GB peak
-[progress] year 13 | 1194 iterations | max error 996.6 km2 | 10.8 min (year) | 120.2 min total | 0.77 GB peak
-[progress] year 14 | 1276 iterations | max error 997.4 km2 | 11.9 min (year) | 132.1 min total | 0.77 GB peak
-br_5km_repeat: 307,419 cells, 7930.1 s, peak 790.4 MB, max iterations 1276
+[progress] year 1 | 593 iterations | max error 999.6 km2 | 5.6 min (year) | 5.6 min total | 0.77 GB peak
+[progress] year 2 | 919 iterations | max error 999.2 km2 | 8.8 min (year) | 14.4 min total | 0.78 GB peak
+[progress] year 3 | 913 iterations | max error 997.4 km2 | 8.5 min (year) | 22.9 min total | 0.78 GB peak
+[progress] year 4 | 959 iterations | max error 995.5 km2 | 8.8 min (year) | 31.7 min total | 0.78 GB peak
+[progress] year 5 | 993 iterations | max error 995.5 km2 | 8.8 min (year) | 40.5 min total | 0.78 GB peak
+[progress] year 6 | 1013 iterations | max error 994.4 km2 | 9.0 min (year) | 49.4 min total | 0.78 GB peak
+[progress] year 7 | 1035 iterations | max error 996.2 km2 | 9.2 min (year) | 58.7 min total | 0.78 GB peak
+[progress] year 8 | 1085 iterations | max error 997.3 km2 | 10.1 min (year) | 68.8 min total | 0.78 GB peak
+[progress] year 9 | 1128 iterations | max error 986.8 km2 | 10.2 min (year) | 79.0 min total | 0.78 GB peak
+[progress] year 10 | 1219 iterations | max error 999.7 km2 | 11.2 min (year) | 90.2 min total | 0.78 GB peak
+[progress] year 11 | 1156 iterations | max error 995.4 km2 | 10.5 min (year) | 100.7 min total | 0.78 GB peak
+[progress] year 12 | 1193 iterations | max error 997.5 km2 | 11.2 min (year) | 111.9 min total | 0.78 GB peak
+[progress] year 13 | 1194 iterations | max error 996.6 km2 | 10.7 min (year) | 122.6 min total | 0.78 GB peak
+[progress] year 14 | 1276 iterations | max error 997.4 km2 | 11.7 min (year) | 134.2 min total | 0.78 GB peak
+br_5km_repeat: 307,419 cells, 8058.6 s, peak 798.0 MB, max iterations 1276
 python3 scripts/run_experiment.py --input data/br_10km.tif --label br_10km
-[progress] year 1 | 484 iterations | max error 997.6 km2 | 1.1 min (year) | 1.1 min total | 0.39 GB peak
+[progress] year 1 | 484 iterations | max error 997.6 km2 | 1.0 min (year) | 1.0 min total | 0.39 GB peak
 [progress] year 2 | 626 iterations | max error 999.3 km2 | 1.3 min (year) | 2.4 min total | 0.39 GB peak
-[progress] year 3 | 733 iterations | max error 998.3 km2 | 1.6 min (year) | 4.0 min total | 0.39 GB peak
-[progress] year 4 | 828 iterations | max error 996.8 km2 | 1.7 min (year) | 5.7 min total | 0.39 GB peak
-[progress] year 5 | 891 iterations | max error 991.1 km2 | 1.8 min (year) | 7.5 min total | 0.39 GB peak
-[progress] year 6 | 909 iterations | max error 999.2 km2 | 1.9 min (year) | 9.4 min total | 0.39 GB peak
-[progress] year 7 | 930 iterations | max error 996.7 km2 | 1.8 min (year) | 11.2 min total | 0.39 GB peak
-[progress] year 8 | 928 iterations | max error 975.5 km2 | 1.8 min (year) | 13.0 min total | 0.39 GB peak
-[progress] year 9 | 932 iterations | max error 999.8 km2 | 1.8 min (year) | 14.8 min total | 0.39 GB peak
-[progress] year 10 | 1050 iterations | max error 995.9 km2 | 2.2 min (year) | 17.0 min total | 0.39 GB peak
-[progress] year 11 | 1072 iterations | max error 998.2 km2 | 2.2 min (year) | 19.2 min total | 0.39 GB peak
-[progress] year 12 | 1106 iterations | max error 993.1 km2 | 2.3 min (year) | 21.5 min total | 0.39 GB peak
-[progress] year 13 | 1144 iterations | max error 998.6 km2 | 2.3 min (year) | 23.8 min total | 0.39 GB peak
-[progress] year 14 | 1193 iterations | max error 981.0 km2 | 2.4 min (year) | 26.2 min total | 0.39 GB peak
-br_10km: 77,238 cells, 1576.6 s, peak 398.0 MB, max iterations 1193
+[progress] year 3 | 733 iterations | max error 998.3 km2 | 1.6 min (year) | 3.9 min total | 0.39 GB peak
+[progress] year 4 | 828 iterations | max error 996.8 km2 | 1.7 min (year) | 5.6 min total | 0.39 GB peak
+[progress] year 5 | 891 iterations | max error 991.1 km2 | 1.7 min (year) | 7.4 min total | 0.39 GB peak
+[progress] year 6 | 909 iterations | max error 999.2 km2 | 1.7 min (year) | 9.1 min total | 0.39 GB peak
+[progress] year 7 | 930 iterations | max error 996.7 km2 | 1.8 min (year) | 10.9 min total | 0.39 GB peak
+[progress] year 8 | 928 iterations | max error 975.5 km2 | 1.8 min (year) | 12.7 min total | 0.39 GB peak
+[progress] year 9 | 932 iterations | max error 999.8 km2 | 1.8 min (year) | 14.5 min total | 0.39 GB peak
+[progress] year 10 | 1050 iterations | max error 995.9 km2 | 2.1 min (year) | 16.6 min total | 0.39 GB peak
+[progress] year 11 | 1072 iterations | max error 998.2 km2 | 2.3 min (year) | 18.8 min total | 0.39 GB peak
+[progress] year 12 | 1106 iterations | max error 993.1 km2 | 2.3 min (year) | 21.1 min total | 0.39 GB peak
+[progress] year 13 | 1144 iterations | max error 998.6 km2 | 2.3 min (year) | 23.4 min total | 0.39 GB peak
+[progress] year 14 | 1193 iterations | max error 981.0 km2 | 2.4 min (year) | 25.8 min total | 0.39 GB peak
+br_10km: 77,238 cells, 1552.9 s, peak 399.8 MB, max iterations 1193
 python3 scripts/check_run.py --require-frozen --run runs/br_5km --repeat runs/br_5km_repeat --coarse runs/br_10km
 PASS  demand_met         {'max_error_km2': 999.7489366000518, 'worst_final_class_error_km2': 989.8940607062541, 'tolerance_km2': 1000.0, 'max_iterations': 1276}
 PASS  repeat_identical   {'max_abs_diff': 0.0, 'bytes_identical': True, 'tolerance': 0.0}
@@ -485,8 +485,8 @@ record verified
 python3 scripts/report.py
 | Grid | Cells | Demand met | Iterations per year | Repeat run identical | Area per class vs coarser grid | Time | Peak memory |
 |---|---:|---|---|---|---|---:|---:|
-| br_10km | 77,238 | n/a | 0 484 626 733 828 891 909 930 928 932 1050 1072 1106 1144 1193 | n/a | n/a | 1576.6 s | 398 MB |
-| br_5km | 307,419 | yes (max 999.75 km²) | 0 593 919 913 959 993 1013 1035 1085 1128 1219 1156 1193 1194 1276 | yes, bytes | 0.0021 of area | 8007.3 s | 801 MB |
+| br_10km | 77,238 | n/a | 0 484 626 733 828 891 909 930 928 932 1050 1072 1106 1144 1193 | n/a | n/a | 1552.9 s | 400 MB |
+| br_5km | 307,419 | yes (max 999.75 km²) | 0 593 919 913 959 993 1013 1035 1085 1128 1219 1156 1193 1194 1276 | yes, bytes | 0.0021 of area | 8040.5 s | 797 MB |
 
 make[1]: Leaving directory '/work'
 rm data/cube_br_5km/.cataloged build/pipelines/br_5km.toml data/cube_br_10km/.cataloged build/pipelines/br_10km.toml

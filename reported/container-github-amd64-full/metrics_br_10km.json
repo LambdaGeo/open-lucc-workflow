@@ -10,7 +10,7 @@
     "others": 342614.3763033974,
     "pasture_management": 674332.3439205228
   },
-  "experiment_id": "425a78ab77e34b5a9dd287d1bb8e1e2f",
+  "experiment_id": "42a7c71c704146e199b83ea834fc5fd9",
   "final_areas_km2": {
     "agricultural": 430938.3826640909,
     "country_vegetation": 2085785.7001702972,
@@ -60,12 +60,12 @@
     980.9926647804677
   ],
   "n_steps": 15,
-  "output": "/work/runs/br_10km/lucc_425a78ab.tif",
+  "output": "/work/runs/br_10km/lucc_42a7c71c.tif",
   "output_sha256": "f060cc08686e5cb7c2f265205d8e2f629aee8f9f6a9b8a06073ead3e3a926224",
-  "peak_rss_mb": 398.0,
+  "peak_rss_mb": 399.8,
   "python": "3.12.3",
-  "record": "/work/runs/br_10km/lucc_425a78ab.record.json",
-  "run_seconds": 1572.4623658400014,
+  "record": "/work/runs/br_10km/lucc_42a7c71c.record.json",
+  "run_seconds": 1548.859582641,
   "shape": [
     450,
     520
@@ -75,5 +75,5 @@
     "disslucc": "0.5.0",
     "dissmodel": "0.6.6"
   },
-  "wall_seconds": 1576.595
+  "wall_seconds": 1552.854
 }
