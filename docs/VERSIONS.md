@@ -2,7 +2,8 @@
 
 | Component | Version | DOI |
 |---|---|---|
-| open-lucc-workflow | 1.2.0 | version DOI assigned at the release; all versions: 10.5281/zenodo.23287889 (1.1.0: 10.5281/zenodo.23415814; 1.0.0: 10.5281/zenodo.23287890) |
+| open-lucc-workflow | 1.2.0 | 10.5281/zenodo.25329965; all versions: 10.5281/zenodo.23287889 (1.1.0: 10.5281/zenodo.23415814; 1.0.0: 10.5281/zenodo.23287890) |
+| container image of open-lucc-workflow | 1.2.0 | 10.5281/zenodo.25326098 (file `open-lucc-workflow-1.2.0-image.tar.gz`); Docker Hub `profsergiocosta/open-lucc-workflow:1.2.0`, digest `sha256:7fc693d4dc4fb0b710c3693145ce6d94fda29fd0f81a2f260e8f0ef50f1e6faf` |
 | input layers (INCRA et al., 2026) | 1.0.0 | 10.5281/zenodo.25246455 (unmodified copies of four sources) |
 | dissmodel | 0.6.6 | 10.5281/zenodo.23246106 |
 | disscube | 0.6.0 | 10.5281/zenodo.23365403 (0.5.0: 10.5281/zenodo.23172450) |
@@ -75,7 +76,7 @@ the result the note reports.
 1. ~~Land-use product and how it is obtained~~ Done: the LuccME-BR land-cover netCDF, direct download from Zenodo record 5123560 (`pipeline/grid/sources.toml`).
 2. Grids of the reported runs: 5.28 km (20×20 cells per BDC_SM tile) and 10.56 km (10×10, an exact 2×2 aggregation); memory test at 5.28 km. 25 km is not tile-aligned and is kept only for the transport-cost case of E2.
 3. ~~Freeze `acceptance.toml`~~ Done: frozen on 2026-10-09 (`frozen_commit`), release tag `v1.1.0` (criteria unchanged; `v1.0.0` was the first run).
-4. The version DOI of 1.2.0 and the DOI of the container image are assigned at the release.
+4. ~~The version DOI of 1.2.0 and the DOI of the container image~~ Done: 10.5281/zenodo.25329965 (1.2.0) and 10.5281/zenodo.25326098 (image).
 5. `e_connport` uses the TerraME GPM road network (`br_roads_5880`) and 14 ports (`br_ports_5880`), cost column `custo_ajus`, the same data as the disscube-benchmark connectivity case. Licence of these files: see `docs/DATA.md`.
 
 ## After the revision
