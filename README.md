@@ -2,10 +2,10 @@
 
 <p align="center">
   <img src="docs/graphical_abstract.png" width="525"
-       alt="Four checks of the workflow, numbered 1 to 4 in the figure (the reference, operator, component and workflow checks, E1 to E4 in the first version of the note): references regenerated from TerraME and LuccME in a Docker image; the DisSCube spatial benchmark against TerraME Fill; the DisSLUCC dynamic benchmark against LuccME runs; and the make full run over Brazil on the 10.56 and 5.28 km grids, a Python-only run that is not compared with TerraME.">
+       alt="The five stages of the workflow (sources, input raster, model, record and acceptance), two maps of the run over Brazil on the 10.56 and 5.28 km grids, and three statements: the components were checked against TerraME and LuccME (19 spatial variables, 18 equal or with a documented cause, and 21 test laboratories matching within 1e-5); the run was repeated on six computers, three of them outside the authors; and the sources and the model can be replaced while the checks are kept.">
 </p>
 
-*Overview. The four panels are the four checks of the note: the reference, operator, component and workflow checks (E1 to E4 in the first version). The first three are the references and the two benchmarks,
+*Overview. The figure shows the five stages of the workflow, from the declared sources to the acceptance of the run, the maps of the run over Brazil and the evidence given in the note: the checks against the original software (the reference, operator, component and workflow checks, E1 to E4 in the first version), the repetition on other computers and the possibility of replacing the sources and the model. The first three checks are the references and the two benchmarks,
 each of which can be repeated on your own machine (the references in a container, the benchmarks with `pip` and `make`);
 the workflow check, `make full`, runs the workflow over Brazil on top of the components they verify. The maps of the workflow check are a verification
 run, not a land-use projection.*
@@ -113,6 +113,18 @@ where Docker emulates that processor and the run is slower. `PLATFORM=linux/arm6
 the checksums of the files may then differ from the reported ones (see Platforms). A container fixes the software and
 not the processor. The complete run was also made in the container on an x86-64 server of GitHub Actions, with files identical to those of the reported run on both grids (`reported/container-github-amd64-full/`, `docs/VERSIONS.md`).
 
+The image of v1.2.0 is archived on Zenodo (DOI 10.5281/zenodo.25326098, file `open-lucc-workflow-1.2.0-image.tar.gz`)
+and is also published on Docker Hub as `profsergiocosta/open-lucc-workflow:1.2.0`
+(digest `sha256:7fc693d4dc4fb0b710c3693145ce6d94fda29fd0f81a2f260e8f0ef50f1e6faf`). To use the published image instead of
+building it, pull it and give its name to `make`:
+```
+docker pull profsergiocosta/open-lucc-workflow:1.2.0
+make docker-reproduce-10k IMAGE=profsergiocosta/open-lucc-workflow:1.2.0
+```
+To use the archived file, run `docker load -i open-lucc-workflow-1.2.0-image.tar.gz`, check the name of the image with
+`docker images`, and give that name in `IMAGE=`. It is the image built from the `Dockerfile` of v1.2.0. To inspect every layer, build it again with
+`make docker-build`.
+
 ### When a provider does not answer
 The software is fixed, but the data come from the servers of the providers. If one of them is down or refuses the
 request, the run stops at the download with the error, before any processing, and the files already downloaded are kept.
@@ -179,10 +191,10 @@ virtual environment is looked up in `.venv/bin`. The repository sets `eol=lf` in
 checkout on Windows does not change the line endings, and with them the SHA-256, of the declared files.
 
 ## Platforms
-Level 2 (`make reproduce-10k`) was run on five computers. On four of them, all x86-64 (Linux and Windows with
+Level 2 (`make reproduce-10k`) was run on six computers, the reference computer and five others. On five of them, all x86-64 (Linux and Windows with
 WSL2), the SHA-256 of the input and output rasters are those of the reported run and the command prints
-`OK ... identical`. The fifth was a Mac with an Apple M3 processor (arm64, macOS 26.5.1, Python 3.13.5), run by
-a researcher outside the authors. All three acceptance criteria passed there, and the iteration counts of the 14
+`OK ... identical`. The sixth was a Mac with an Apple M3 processor (arm64, macOS 26.5.1, Python 3.13.5), run by
+a researcher outside the authors, as were two of the x86-64 computers. All three acceptance criteria passed there, and the iteration counts of the 14
 allocations, the largest error of each year and the final area of the seven classes were equal to those of the
 reported run, but the command printed `DIFFERS`, because the checksums of the two GeoTIFF files differ. A
 cell-by-cell comparison with a run on Linux showed that:
@@ -218,12 +230,12 @@ On macOS older than 15, `pip` may not find a binary wheel of `rasterio` for Appl
 which needs GDAL installed on the system; this was not tested here.
 
 ## Cite
-Costa, S. S., Bezerra, D. da S., & Alves, J. M. P. (2026). *Open LUCC workflow: traceable land-use change modelling from open data* (Version v1.2.0) [Computer software]. Zenodo. The DOI that covers all versions is 10.5281/zenodo.23287889 (https://doi.org/10.5281/zenodo.23287889), and each version has its own DOI on the same record (1.1.0, the reported run, is 10.5281/zenodo.23415814).
+Costa, S. S., Bezerra, D. da S., & Alves, J. M. P. (2026). *Open LUCC workflow: traceable land-use change modelling from open data* (Version v1.2.0) [Computer software]. Zenodo. The DOI that covers all versions is 10.5281/zenodo.23287889 (https://doi.org/10.5281/zenodo.23287889), and each version has its own DOI on the same record (1.1.0, the reported run, is 10.5281/zenodo.23415814, and 1.2.0 is 10.5281/zenodo.25329965). The container image of v1.2.0 has its own DOI, 10.5281/zenodo.25326098.
 
 ## Licences
 The source code is under the MIT licence (`LICENSE`). The results, metrics, reports and run records that the repository produces or stores are under CC BY 4.0, to the extent of our rights (`LICENSE-DATA`). The input layers are not ours: each follows the terms of its source (`docs/DATA.md`). Unmodified copies of four of the layers are archived on Zenodo (doi 10.5281/zenodo.25246455), and the workflow downloads three of them from there. The GitHub release `data-preview` holds the same three files for the versions up to 1.1.0. The copies keep the terms of their sources. This is not legal advice.
 
 ## Status
-`make small` and `make full` have been run (Linux, Python 3.12.3); `make reproduce-10k` was repeated on four more computers, one of them a Mac (see Platforms). `make full` took 6 h 31 min: the 5.28 km model run took
-173 min (794 MB) and the 10.56 km run 36 min (384 MB). It was repeated on three more computers (4 h 59 min in the container on a GitHub server, 7 h 6 min and 8 h 22 min on two other computers) with identical files. The three acceptance checks pass; the hashes of the input rasters and of
+`make small` and `make full` have been run (Linux, Python 3.12.3); `make reproduce-10k` was repeated on five more computers, one of them a Mac (see Platforms). `make full` took 6 h 31 min: the 5.28 km model run took
+173 min (794 MB) and the 10.56 km run 36 min (384 MB). It was repeated on three more computers (5 h 2 min in the container on a GitHub server, 7 h 6 min and 8 h 22 min on two other computers) with identical files. The three acceptance checks pass; the hashes of the input rasters and of
 the outputs are in `docs/VERSIONS.md`, and the record is in `reported/v1.1.0`.
